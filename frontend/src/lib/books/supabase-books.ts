@@ -1,7 +1,11 @@
-import type { Book } from "@/types";
+import type { Book, BookCategory } from "@/types";
 import { createClient, createPublicClient } from "@/lib/supabase/client";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { upgradeCoverUrl } from "@/lib/books/covers";
+import {
+  buildCategories,
+  type CategoryInput,
+} from "@/lib/books/book-categories";
 import { SITEWIDE_DISCOUNT_PERCENT } from "@/lib/books/pricing";
 import { SCHOOL_BOOK_ISBNS } from "@/lib/data/school-books";
 import { cachedJson } from "@/lib/client-cache";
@@ -439,22 +443,98 @@ async function queryBooks(
   };
 }
 
+/**
+ * True only for a Supabase error that means "no row matched", which PostgREST
+ * reports as `PGRST116` ("The result contains 0 rows"). `maybeSingle()` normally
+ * turns that into `data: null, error: null`, but a client that changes that
+ * behaviour, or a hand-rolled `.single()`, would surface it here.
+ *
+ * Everything else — a dropped connection, a timeout, a missing column, an auth
+ * failure — must stay an ERROR. Treating those as "not found" is what made a
+ * database outage look like a deleted book.
+ */
+function isMissingRowError(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  return error.code === "PGRST116";
+}
+
 export async function getBookBySlug(
   slug: string,
   client?: SupabaseClient | null
 ): Promise<Book | null> {
   const supabase = clientOrThrow(client);
-  const [{ data, error }, { byId }] = await Promise.all([
+  const [{ data, error }, { byId }, allCategories] = await Promise.all([
     supabase.from("books").select("*").eq("slug", slug).limit(1).maybeSingle(),
     categoryMaps(client),
+    listCategories(client),
   ]);
 
   if (error) {
+    // A genuine "no such slug" is a 404. Anything else is an infrastructure
+    // failure and must propagate so the route renders an error page instead of
+    // telling the customer the book does not exist.
+    if (isMissingRowError(error)) return null;
     console.error("getBookBySlug", error.message);
-    return null;
+    throw new Error(`Could not load book "${slug}": ${error.message}`);
   }
   if (!data) return null;
-  return mapBookRow(data as BookRow, byId);
+  const book = mapBookRow(data as BookRow, byId);
+  book.categories = await getBookCategories(book.id, client, allCategories);
+  return book;
+}
+
+/**
+ * Every category/subject shelf assigned to one book (`book_categories`).
+ *
+ * Two small queries, never one per book: the book's assignments, then the
+ * categories they point at. If the migration has not been applied yet the call
+ * simply returns an empty list, so the storefront keeps working and falls back
+ * to the single `books.category_id` shelf.
+ *
+ * Parent labels come from the parent's own `categories` row (via `all`), not
+ * from title-casing the slug — see `book-categories.ts`. Falls back to the
+ * taxonomy cache when a caller doesn't pass one.
+ */
+export async function getBookCategories(
+  bookId: string,
+  client?: SupabaseClient | null,
+  all?: readonly CategoryInput[] | null
+): Promise<BookCategory[]> {
+  if (!bookId) return [];
+  const supabase = clientOrThrow(client);
+  const { data: links, error } = await supabase
+    .from("book_categories")
+    .select("category_id")
+    .eq("book_id", bookId);
+  if (error || !links?.length) return [];
+
+  const ids = Array.from(
+    new Set(links.map((l) => l.category_id as string).filter(Boolean))
+  );
+  if (!ids.length) return [];
+
+  const { data: cats, error: catErr } = await supabase
+    .from("categories")
+    .select("id,name,slug")
+    .in("id", ids);
+  if (catErr || !cats?.length) return [];
+
+  // The parent's own row may not be among this book's assignments, so build the
+  // lookup from the whole taxonomy when the caller supplied it.
+  const taxonomy = all?.length ? all : await listCategories(client);
+  const bySlug = new Map<string, CategoryInput>(
+    (taxonomy as CategoryInput[]).map((c) => [c.slug, { id: c.id, name: c.name, slug: c.slug }])
+  );
+
+  return buildCategories(cats as CategoryInput[], bySlug).map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    parent: c.parent,
+    leaf: c.leaf,
+    parentSlug: c.parentSlug,
+    isRoot: c.isRoot,
+  }));
 }
 
 export async function getRelatedBooks(

@@ -6,6 +6,22 @@ export type Category = {
   description?: string;
 };
 
+export type BookCategory = {
+  id: string;
+  /** Full display label from `categories.name`, e.g. "Science & Technology · Veterinary Science". */
+  name: string;
+  /** Categories-table slug, e.g. "science-and-technology--veterinary-science". */
+  slug: string;
+  /** Parent shelf label from the taxonomy, e.g. "Science & Technology". Null for root shelves. */
+  parent: string | null;
+  /** Leaf label without the parent, e.g. "Veterinary Science". */
+  leaf?: string;
+  /** Parent shelf slug, e.g. "science-and-technology". Null for root shelves. */
+  parentSlug?: string | null;
+  /** True for a top-level shelf that has no parent (e.g. "Engineering"). */
+  isRoot?: boolean;
+};
+
 export type Book = {
   id: string;
   slug: string;
@@ -18,6 +34,12 @@ export type Book = {
   /** Resolved from the DB categories table when available. */
   category_slug?: string | null;
   category_name?: string | null;
+  /**
+   * Every category/subject shelf this book is assigned to (many-to-many via
+   * `book_categories`). `category_id` / `category_slug` / `category_name` above
+   * remain the primary shelf for backward compatibility.
+   */
+  categories?: BookCategory[];
   /** Canonical stock-sheet subject / sub-subject names. */
   subject?: string | null;
   sub_subject?: string | null;

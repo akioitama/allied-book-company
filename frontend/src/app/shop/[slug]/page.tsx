@@ -10,7 +10,8 @@ import { coverSourcesForBook } from "@/lib/books/covers";
 import { resolveForeignPrice } from "@/lib/books/foreign-price";
 import { resolveOurPrice } from "@/lib/books/pricing";
 import { getBookBySlug, getRelatedBooks } from "@/lib/books/supabase-books";
-import type { Book } from "@/types";
+import { legacyFallbackCategories } from "@/lib/books/book-categories";
+import type { Book, BookCategory } from "@/types";
 
 type Props = { params: { slug: string } };
 
@@ -18,13 +19,11 @@ type Props = { params: { slug: string } };
 // the CDN cache instead of re-rendering the route.
 export const revalidate = 300;
 
+// Only a genuinely absent book returns null (=> notFound()). Any other failure
+// is re-thrown so the route renders `error.tsx` instead of a 404 — otherwise a
+// Supabase outage would tell customers their book no longer exists.
 const getBook = cache(async (slug: string) => {
-  try {
-    return await getBookBySlug(slug);
-  } catch (e) {
-    console.error(e);
-    return null;
-  }
+  return await getBookBySlug(slug);
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -70,6 +69,115 @@ function DetailRow({ label, value }: { label: string; value: ReactNode }) {
       </dt>
       <dd className="min-w-0 font-body text-sm text-ink sm:text-base">{value}</dd>
     </div>
+  );
+}
+
+/**
+ * All category/subject shelves a book belongs to.
+ *
+ * Renders each assigned shelf as `Parent — Leaf`, derived from
+ * `book-categories.ts` (parent label taken from the real taxonomy, so "&" is
+ * preserved). Grouped so a book on several subjects of one parent reads:
+ *
+ *   Science & Technology
+ *     Food & Nutrition
+ *     Veterinary Science
+ *   Social Sciences
+ *     Reference
+ *
+ * Rules:
+ *  - duplicate (id or slug) entries are dropped, so no shelf renders twice;
+ *  - a top-level shelf that is ALSO assigned explicitly is listed before its
+ *    children instead of becoming a duplicate heading (e.g. "Engineering"
+ *    plus "Engineering · Broadcasting" repeats "Engineering" today);
+ *  - one assignment renders as a plain link (no needless nesting);
+ *  - no relationships falls back to the single legacy `books.category_id`
+ *    shelf, and only then to an em dash.
+ */
+function CategoryList({
+  categories,
+  fallbackName,
+  fallbackSlug,
+}: {
+  categories?: BookCategory[];
+  fallbackName?: string | null;
+  fallbackSlug?: string | null;
+}) {
+  // Relationships are the source of truth; the legacy single shelf is used
+  // ONLY when there are none, so the primary shelf is never listed twice.
+  const list =
+    categories && categories.length > 0
+      ? categories
+      : legacyFallbackCategories(null, fallbackName, fallbackSlug);
+
+  if (list.length === 0) return <>—</>;
+
+  if (list.length === 1) {
+    const only = list[0];
+    return (
+      <Link href={`/shop?category=${only.slug}`} className="text-oxblood hover:underline">
+        {only.name}
+      </Link>
+    );
+  }
+
+  const label = (c: BookCategory) => c.leaf ?? c.name;
+
+  // Group children under their parent shelf, keeping taxonomy order.
+  const groups = new Map<string, BookCategory[]>();
+  const roots: BookCategory[] = [];
+  for (const c of list) {
+    if (c.isRoot || !c.parent) {
+      roots.push(c);
+      continue;
+    }
+    const bucket = groups.get(c.parent) ?? [];
+    bucket.push(c);
+    groups.set(c.parent, bucket);
+  }
+
+  // Two or more standalone top-level shelves with no children: plain list.
+  if (roots.length > 1 && groups.size === 0) {
+    return (
+      <ul className="space-y-0.5">
+        {roots.map((c) => (
+          <li key={c.id}>
+            <Link href={`/shop?category=${c.slug}`} className="text-oxblood hover:underline">
+              {c.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <ul className="space-y-1">
+      {roots.map((c) => (
+        <li key={c.id}>
+          <Link href={`/shop?category=${c.slug}`} className="text-oxblood hover:underline">
+            {c.name}
+          </Link>
+        </li>
+      ))}
+      {Array.from(groups.entries()).map(([parent, items]) => (
+        <li key={parent}>
+          <span className="text-ink">{parent}</span>
+          <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-brass/40 pl-3">
+            {items.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/shop?category=${c.slug}`}
+                  className="text-oxblood hover:underline"
+                >
+                  {label(c)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -216,18 +324,13 @@ export default async function BookDetailPage({ params }: Props) {
                 }
               />
               <DetailRow
-                label="Subject"
+                label="Categories"
                 value={
-                  book.category_slug && categoryName ? (
-                    <Link
-                      href={`/shop?category=${book.category_slug}`}
-                      className="text-oxblood hover:underline"
-                    >
-                      {categoryName}
-                    </Link>
-                  ) : (
-                    "—"
-                  )
+                  <CategoryList
+                    categories={book.categories}
+                    fallbackName={categoryName}
+                    fallbackSlug={book.category_slug}
+                  />
                 }
               />
               <DetailRow
