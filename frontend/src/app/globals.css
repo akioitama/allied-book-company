@@ -66,18 +66,25 @@
     @apply font-label uppercase tracking-[0.18em] border border-brass bg-white px-6 py-3.5 text-[0.72rem] text-ink transition hover:border-oxblood hover:text-oxblood;
   }
 
+  /*
+   * A book cover must never be cropped, stretched or zoomed: the artwork is the
+   * product. `object-cover` sliced the edges off anything that was not exactly
+   * 3:4, so the fit is `object-contain`, which always keeps the whole image at
+   * its true proportions inside the fixed container.
+   *
+   * Side strips are therefore a geometric consequence, not a bug: a 0.66-ratio
+   * cover cannot fill a 3:4 box without being cropped or distorted. What we CAN
+   * control is whether those strips look like empty white space or like part of
+   * the design. So the letterbox area uses a soft paper tint that matches the
+   * catalogue surface instead of a hard blue-grey block, and the container keeps
+   * its hairline border; the cover then reads as mounted on the card rather than
+   * floating in a gap.
+   */
   .book-cover {
     @apply border border-brass;
+    background-color: #eef2f7;
   }
 
-  /*
-   * A book cover must never be cropped: the artwork is the product, and
-   * `object-cover` was slicing the edges off any cover that wasn't exactly 3:4.
-   * `object-contain` keeps the whole image and centres it inside the fixed
-   * container, so a wide or narrow cover leaves neutral space instead of being
-   * cut. The container is sized by its parent (fixed height or aspect ratio),
-   * never by the image, so every card in a row stays the same size.
-   */
   .book-cover__img {
     @apply object-contain;
     object-position: center;

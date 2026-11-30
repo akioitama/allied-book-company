@@ -37,6 +37,11 @@ function looksLikeMissingCover(img: HTMLImageElement, src: string) {
   return false;
 }
 
+/**
+ * The cover sits on a fixed-size box; the image is always scaled to fit
+ * entirely (`object-contain`) so nothing is cropped, stretched or zoomed.
+ * The box colour comes from `.book-cover` in globals.css.
+ */
 export function BookCover({
   src,
   alt,
@@ -94,7 +99,7 @@ export function BookCover({
   return (
     <div
       className={cn(
-        "book-cover relative h-full w-full overflow-hidden bg-[#EFF6FF]",
+        "book-cover relative h-full w-full overflow-hidden",
         book3d && "book-3d",
         book3d && tilt && "book-3d-hover",
         className

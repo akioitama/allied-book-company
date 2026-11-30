@@ -736,6 +736,11 @@ export const NEW_ARRIVAL_PICKS = [
     title: "SURGERY FOR CONGENITAL HEART DEFECTS 3RD ED",
     author: "STARK",
   },
+  {
+    isbn: "9781784878979",
+    title: "1984",
+    author: "GEORGE ORWELL",
+  },
 ] as const;
 
 /** Titles kept off the home “New Arrivals” shelf even though they rank as recent. */
@@ -744,6 +749,8 @@ const HIDDEN_NEW_ARRIVAL_TITLES = [
   "functional foods and their implications for health promotion",
   "handbook of obstetrics gyneacology protocols",
   "five nights at freddy s fazbear frights graphic novel collection",
+  // Replaced on the shelf by 1984 below.
+  "basis of pediatrics 12th ed",
 ] as const;
 
 function isHiddenNewArrival(title: string): boolean {
