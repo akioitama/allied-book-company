@@ -70,8 +70,17 @@
     @apply border border-brass;
   }
 
+  /*
+   * A book cover must never be cropped: the artwork is the product, and
+   * `object-cover` was slicing the edges off any cover that wasn't exactly 3:4.
+   * `object-contain` keeps the whole image and centres it inside the fixed
+   * container, so a wide or narrow cover leaves neutral space instead of being
+   * cut. The container is sized by its parent (fixed height or aspect ratio),
+   * never by the image, so every card in a row stays the same size.
+   */
   .book-cover__img {
-    @apply object-cover;
+    @apply object-contain;
+    object-position: center;
   }
 
   /*

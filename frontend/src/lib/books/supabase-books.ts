@@ -537,6 +537,97 @@ export async function getBookCategories(
   }));
 }
 
+/**
+ * Every category id the book is assigned to (`book_categories`).
+ *
+ * Falls back to the legacy `books.category_id` ONLY when the book has no
+ * relationship rows at all, so a book imported before the many-to-many table
+ * existed still gets a Tier 1 instead of jumping straight to author matches.
+ */
+async function bookCategoryIds(
+  book: Book,
+  supabase: SupabaseClient
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("book_categories")
+    .select("category_id")
+    .eq("book_id", book.id);
+  throwOnError("book categories", error);
+
+  const ids = Array.from(
+    new Set(
+      ((data ?? []) as Array<{ category_id: string | null }>)
+        .map((r) => r.category_id)
+        .filter((v): v is string => Boolean(v))
+    )
+  );
+  if (ids.length) return ids;
+  return book.category_id ? [book.category_id] : [];
+}
+
+/**
+ * Candidate books that share at least one of `categoryIds`, keyed by book id,
+ * each carrying how many of the shelves it shares.
+ *
+ * Two queries total: one over the link table, one over the books — never one
+ * per category, so a book on six shelves costs the same as a book on one.
+ */
+async function booksBySharedCategories(
+  categoryIds: string[],
+  excludeBookId: string,
+  supabase: SupabaseClient
+): Promise<Map<string, { row: BookRow; shared: number }>> {
+  const wanted = new Set(categoryIds);
+
+  const { data: links, error: linkError } = await supabase
+    .from("book_categories")
+    .select("book_id,category_id")
+    .in("category_id", categoryIds);
+  throwOnError("books by category", linkError);
+
+  const sharedByBook = new Map<string, number>();
+  for (const link of (links ?? []) as Array<{
+    book_id: string | null;
+    category_id: string | null;
+  }>) {
+    const id = link.book_id;
+    if (!id || id === excludeBookId) continue;
+    // Guard against a duplicate link row inflating the score.
+    if (!link.category_id || !wanted.has(link.category_id)) continue;
+    sharedByBook.set(id, (sharedByBook.get(id) ?? 0) + 1);
+  }
+
+  const candidates = Array.from(sharedByBook.keys());
+  if (!candidates.length) return new Map();
+
+  const { data: rows, error: bookError } = await supabase
+    .from("books")
+    .select(LIST_COLUMNS)
+    .in("id", candidates);
+  throwOnError("books by category", bookError);
+
+  const out = new Map<string, { row: BookRow; shared: number }>();
+  for (const row of (rows ?? []) as unknown as BookRow[]) {
+    const shared = sharedByBook.get(row.id);
+    if (shared) out.set(row.id, { row, shared });
+  }
+  return out;
+}
+
+/**
+ * Turn a Supabase error into a thrown Error.
+ *
+ * Recommendation/sidebar queries must never degrade a database failure into an
+ * empty result — that hides outages and makes a broken page look like a
+ * legitimate "nothing to show". Callers that legitimately tolerate a missing
+ * row (a book detail lookup) handle absence via `data === null` instead.
+ */
+function throwOnError(what: string, error: { message?: string } | null): void {
+  if (!error) return;
+  console.error(what, error.message);
+  throw new Error(`Could not load ${what}: ${error.message ?? "unknown error"}`);
+}
+
 export async function getRelatedBooks(
   book: Book,
   limit = 6,
@@ -554,32 +645,49 @@ export async function getRelatedBooks(
         !excludeIds.has(b.id)
     );
 
+  // 1) Prefer titles sharing the most shelves (book_categories).
+  //    The legacy single `books.category_id` is NOT the source of truth here:
+  //    a book can sit on several shelves, and a candidate should rank by how
+  //    many of them overlap.
   const related: Book[] = [];
   const seen = new Set<string>([book.id]);
 
-  // 1) Prefer same-subject (category) titles.
-  if (book.category_id) {
-    const { data } = await supabase
-      .from("books")
-      .select(LIST_COLUMNS)
-      .eq("category_id", book.category_id)
-      .neq("id", book.id)
-      .limit(limit * 4);
-    for (const b of finalize((data as unknown as BookRow[]) ?? [], seen)) {
-      related.push(b);
-      seen.add(b.id);
+  const categoryIds = await bookCategoryIds(book, supabase);
+  if (categoryIds.length) {
+    const byCategory = await booksBySharedCategories(categoryIds, book.id, supabase);
+    // Rank: 3+ shared shelves, then 2, then 1; ties broken by the existing
+    // quality score (stock/cover/isbn/author), then by title for determinism.
+    const ranked = Array.from(byCategory.values())
+      .map((c) => ({ ...c, book: mapBookRow(c.row, byId) }))
+      .filter(
+        (c) =>
+          c.book.id !== book.id &&
+          normalizeTitleKey(c.book.title) !== titleKey
+      )
+      .sort(
+        (a, b) =>
+          Math.min(b.shared, 3) - Math.min(a.shared, 3) ||
+          bookDedupeScore(b.book) - bookDedupeScore(a.book) ||
+          a.book.title.localeCompare(b.book.title)
+      );
+
+    for (const candidate of dedupeBooksByTitle(ranked.map((c) => c.book))) {
+      if (seen.has(candidate.id)) continue;
+      related.push(candidate);
+      seen.add(candidate.id);
       if (related.length >= limit) return related;
     }
   }
 
-  // 2) Fill remaining slots (or all, if no subject) with same-author books.
+  // 2) Fill remaining slots (or all, if no shelves) with same-author books.
   if (related.length < limit && book.author && book.author !== "N/A") {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("books")
       .select(LIST_COLUMNS)
       .ilike("author", book.author)
       .neq("id", book.id)
       .limit(limit * 4);
+    throwOnError("related books (author)", error);
     for (const b of finalize((data as unknown as BookRow[]) ?? [], seen)) {
       related.push(b);
       seen.add(b.id);
@@ -590,7 +698,7 @@ export async function getRelatedBooks(
   // 3) Still short? Fill with same-publisher books.
   if (related.length < limit && book.publisher?.trim()) {
     const publisher = book.publisher.trim().replace(/%/g, "");
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("books")
       .select(LIST_COLUMNS)
       .or(
@@ -598,6 +706,7 @@ export async function getRelatedBooks(
       )
       .neq("id", book.id)
       .limit(limit * 4);
+    throwOnError("related books (publisher)", error);
     for (const b of finalize((data as unknown as BookRow[]) ?? [], seen)) {
       related.push(b);
       seen.add(b.id);
