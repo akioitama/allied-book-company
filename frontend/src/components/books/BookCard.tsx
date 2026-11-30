@@ -34,7 +34,7 @@ export function BookCard({ book, className, showAdd = true }: Props) {
     >
       <Link
         href={`/shop/${book.slug}`}
-        className="relative block aspect-[3/4]"
+        className="relative block aspect-[7/10]"
       >
         <BookCover
           src={primary}

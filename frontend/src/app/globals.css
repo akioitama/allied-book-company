@@ -80,9 +80,19 @@
    * its hairline border; the cover then reads as mounted on the card rather than
    * floating in a gap.
    */
+  /*
+   * The cover frame is deliberately INVISIBLE. A book cover should read as the
+   * artwork itself, not as a picture sitting inside a box: no fill, no border,
+   * no ring. Whatever space `object-contain` leaves around a non-7:10 cover is
+   * transparent, so it takes the card/page colour behind it instead of showing
+   * a panel. The box still fixes the geometry (aspect + width) — only its
+   * appearance is removed.
+   */
   .book-cover {
-    @apply border border-brass;
-    background-color: #eef2f7;
+    border: 0;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
   }
 
   .book-cover__img {
@@ -115,13 +125,9 @@
   .book-3d {
     position: relative;
     isolation: isolate;
-    box-shadow:
-      /* seated-on-surface shadow + page block on the binding side */
-      -7px 9px 18px rgba(15, 23, 42, 0.26),
-      -2px 2px 5px rgba(15, 23, 42, 0.18),
-      /* stacked leaves on the opposite edge (subtle 2px fore-edge) */
-      3px 1px 0 -1px #e2e8f0,
-      4px 2px 0 -2px #cbd5e1;
+    /* No box-shadow: the outer drop-shadow and "page edge" slivers rendered as a
+       visible frame around the cover. The spine treatment below stays, because it
+       lives INSIDE the image box and reads as artwork rather than as a border. */
   }
 
   /* Sheen down the binding edge — reads as the folded cover, not a dark band. */
