@@ -51,7 +51,7 @@ export function ShopResultRow({ book, className }: Props) {
         href={`/shop/${book.slug}`}
         className="relative mx-auto w-[140px] shrink-0 self-center p-5 sm:mx-0 sm:w-[160px]"
       >
-        <div className="relative aspect-[7/10]">
+        <div className="relative aspect-[31/40]">
           <BookCover
             src={primary}
             fallbackSrcs={fallbacks}
@@ -112,7 +112,7 @@ function RowSkeleton() {
   return (
     <div className="flex animate-pulse flex-col overflow-hidden rounded-md border border-[#E5E7EB] bg-white sm:flex-row">
       <div className="mx-auto w-[140px] p-5 sm:mx-0">
-        <div className="aspect-[7/10] bg-[#E5E7EB]" />
+        <div className="aspect-[31/40] bg-[#E5E7EB]" />
       </div>
       <div className="flex-1 space-y-3 px-5 pb-5 sm:py-6">
         <div className="h-6 w-3/4 bg-[#E5E7EB]" />

@@ -226,7 +226,7 @@ export default async function BookDetailPage({ params }: Props) {
       <div className="mx-auto max-w-4xl">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:gap-10 md:gap-12">
           <div className="mx-auto w-[180px] shrink-0 self-start sm:mx-0 md:w-[200px]">
-            <div className="relative aspect-[7/10]">
+            <div className="relative aspect-[31/40]">
               <BookCover
                 src={primaryCover}
                 fallbackSrcs={coverFallbacks}

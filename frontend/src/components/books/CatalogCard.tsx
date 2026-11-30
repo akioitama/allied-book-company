@@ -35,12 +35,11 @@ export function CatalogCard({ book, className }: Props) {
     >
       <Link
         href={`/shop/${book.slug}`}
-        // Width-driven cover frame. The template ratio comes from the real
-        // catalogue (median cover ratio 0.700, which also minimises empty space).
-        // Previously this was a flat h-[240px], so the frame's ratio drifted with
-        // the card width — 200x240 (0.83) on desktop, which is why covers looked
-        // narrow and small. `min-h` keeps narrow viewports exactly as they were.
-        className="relative block aspect-[7/10] min-h-[240px] overflow-visible"
+        // Width-driven cover frame. 31:40 (0.775) sits deliberately between the
+        // catalogue median (0.700) and the old 3:4: ~10% shorter than 7:10 while
+        // keeping more artwork visible than 3:4 did. `min-h` keeps narrow
+        // viewports exactly as they were.
+        className="relative block aspect-[31/40] min-h-[240px] overflow-visible"
       >
         <BookCover
           src={primary}

@@ -122,44 +122,18 @@
    * surface: page block on the right, spine seam on the left, drop shadow
    * following the spine. Pure CSS (no images), so it scales to any card size.
    */
+  /*
+   * Plain, standalone artwork — no spine overlay.
+   *
+   * This used to paint a sheen (`::before`) and a 2px crease (`::after`) with
+   * dark rgba(15,23,42,…) gradients across the binding edge. With the frame now
+   * transparent, those read as a black band down the left of every cover (and a
+   * faint one on the right from the sheen's falloff), which is exactly what a
+   * standalone image must not have. The class is kept so callers don't change.
+   */
   .book-3d {
     position: relative;
     isolation: isolate;
-    /* No box-shadow: the outer drop-shadow and "page edge" slivers rendered as a
-       visible frame around the cover. The spine treatment below stays, because it
-       lives INSIDE the image box and reads as artwork rather than as a border. */
-  }
-
-  /* Sheen down the binding edge — reads as the folded cover, not a dark band. */
-  .book-3d::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgba(15, 23, 42, 0.16) 0,
-      rgba(15, 23, 42, 0.05) 3px,
-      rgba(255, 255, 255, 0.14) 5px,
-      rgba(255, 255, 255, 0) 14px
-    );
-  }
-
-  /* Thin crease exactly on the spine — 2px, so artwork stays legible. */
-  .book-3d::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 2px;
-    z-index: 3;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgba(15, 23, 42, 0.42) 0,
-      rgba(15, 23, 42, 0.12) 60%,
-      rgba(15, 23, 42, 0) 100%
-    );
   }
 
   @media (prefers-reduced-motion: no-preference) {

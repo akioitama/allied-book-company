@@ -59,7 +59,7 @@ export default function CartPage() {
                 <Link
                   href={`/shop/${item.slug}`}
                   prefetch={false}
-                  className="relative aspect-[7/10]"
+                  className="relative aspect-[31/40]"
                 >
                   <BookCover
                     src={primary}
