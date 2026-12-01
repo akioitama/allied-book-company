@@ -5,7 +5,7 @@ import type { Book } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { resolveOurPrice } from "@/lib/books/pricing";
 import { AddToCartButton } from "@/components/books/AddToCartButton";
-import { BookCover } from "@/components/books/BookCover";
+import { BookCover, BookCoverBadge } from "@/components/books/BookCover";
 import { coverSourcesForBook } from "@/lib/books/covers";
 import { cn } from "@/lib/utils";
 
@@ -51,17 +51,22 @@ export function CatalogCard({ book, className }: Props) {
           book3d
           tilt
           className="h-full w-full"
+          overlay={
+            discount > 0 ? (
+              <BookCoverBadge>
+                <span className="inline-block bg-oxblood px-2 py-1 font-label text-[0.58rem] uppercase tracking-[0.12em] text-white">
+                  −{discount}%
+                </span>
+              </BookCoverBadge>
+            ) : book.is_new ? (
+              <BookCoverBadge>
+                <span className="inline-block bg-forest px-2 py-1 font-label text-[0.58rem] uppercase tracking-[0.12em] text-white">
+                  New
+                </span>
+              </BookCoverBadge>
+            ) : null
+          }
         />
-        {discount > 0 && (
-          <span className="absolute left-0 top-0 z-10 bg-oxblood px-2 py-1 font-label text-[0.58rem] uppercase tracking-[0.12em] text-white">
-            −{discount}%
-          </span>
-        )}
-        {book.is_new && discount === 0 && (
-          <span className="absolute left-0 top-0 z-10 bg-forest px-2 py-1 font-label text-[0.58rem] uppercase tracking-[0.12em] text-white">
-            New
-          </span>
-        )}
       </Link>
 
       <h3 className="mt-3 line-clamp-2 min-h-[2.6em] font-display text-base leading-snug text-ink">

@@ -101,6 +101,24 @@
   }
 
   /*
+   * The cover image doubles as the positioning canvas for its badges.
+   *
+   * `<img>` is a replaced element: children cannot be laid out inside it, and a
+   * badge positioned against the outer 31:40 frame lands in the empty gutter
+   * `object-contain` leaves around a non-7:10 cover. `useCanvasHost()` therefore
+   * moves this canvas — and the image inside it — onto the artwork the image
+   * actually paints, so the badge's containing block IS the cover.
+   *
+   * `%` insets on the badge are then percentages of the cover, and
+   * `overflow: hidden` keeps a wide label on the cover, exactly as the artwork
+   * stays inside its frame.
+   */
+  .book-cover__canvas {
+    position: absolute;
+    overflow: hidden;
+  }
+
+  /*
    * Homepage / carousel card width.
    * Desktop shows exactly FIVE cards per row, with no sliver of a sixth.
    * The five columns fill the row completely: 4 gaps of 22px (88px) are split
@@ -146,6 +164,45 @@
     .group:hover .book-3d-hover {
       transform: perspective(900px) rotateY(-12deg) rotateX(2deg) translateY(-3px);
     }
+  }
+
+  /*
+   * Discount / status tag pinned to the ACTUAL artwork.
+   *
+   * The frame is a fixed 31:40 box while the image is `object-contain`, so the
+   * painted cover is usually smaller than the frame (narrower covers get rails
+   * on both sides, short covers get letterboxing top and bottom). A badge
+   * positioned against the frame therefore lands in that empty gutter — it was
+   * measured up to 105px off a 0.625-ratio cover, and 218px above a 1.6 one.
+   *
+   * The badge is now anchored to the **painted cover**, never the frame:
+   * `BookCover` renders it inside `.book-cover__canvas`, the element that the
+   * image is fitted into, so `top: 0 / left: 0` is the cover's own top-left
+   * corner whatever the cover's size or aspect ratio. Badges are ordered in
+   * source order from that corner, and the inset follows the artwork rather
+   * than the template.
+   */
+  .book-badge {
+    @apply absolute left-0 top-0 z-10;
+    /* Percentage top/bottom padding resolves against the WIDTH, so inset in
+       pixels; the value is a fraction of a typical card cover. */
+    padding: 8px;
+    pointer-events: none;
+  }
+
+  /* Several labels share the cover's top-left corner, in source order. */
+  .book-badge-row {
+    @apply absolute left-0 top-0 z-10 flex flex-col items-start gap-[0.35rem];
+    padding: 8px;
+    max-width: 100%;
+    pointer-events: none;
+  }
+
+  /* No artwork to pin to: sits on the "Cover uncharted" placeholder instead. */
+  .book-badge-placeholder {
+    @apply absolute left-0 top-0 z-10 inline-flex;
+    margin: 8px;
+    pointer-events: none;
   }
 }
 

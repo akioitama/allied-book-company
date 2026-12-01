@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Book } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { resolveOurPrice } from "@/lib/books/pricing";
-import { BookCover } from "@/components/books/BookCover";
+import { BookCover, BookCoverBadge } from "@/components/books/BookCover";
 import { coverSourcesForBook } from "@/lib/books/covers";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +60,15 @@ export function ShopResultRow({ book, className }: Props) {
             alt={`Cover of ${book.title}`}
             title={book.title}
             sizes="160px"
+            overlay={
+              discount > 0 ? (
+                <BookCoverBadge>
+                  <span className="inline-block bg-oxblood px-2 py-1 font-label text-[0.58rem] uppercase tracking-[0.12em] text-white">
+                    −{discount}%
+                  </span>
+                </BookCoverBadge>
+              ) : null
+            }
           />
         </div>
       </Link>
