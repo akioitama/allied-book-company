@@ -187,6 +187,20 @@ Optional env: `GOOGLE_BOOKS_API_KEY`, `ADMIN_API_KEY`, `REDIS_URL` (shared cover
 
 Run `supabase/migrations/001_books_isbn.sql` to add the `isbn` column on existing DBs.
 
+## Amazon ISBN cover import (admin)
+
+Upload the stock sheet and let each row's cover be taken from the marketplace in
+its **WEB LINK**, verified by **ISBN**, and written back to the matching
+**CODE**. Only `books.cover_image_url` (plus `cover_source` / `cover_checked_at`)
+is touched; images go to the existing `book-covers` bucket.
+
+- Page: **`/admin/cover-import`** (sign in with `ADMIN_PASSWORD`)
+- Run `supabase/migrations/008_amazon_isbn_cover_jobs.sql` once first
+  (three new job tables — no change to `books`).
+- Full guide: [`docs/amazon-cover-import.md`](docs/amazon-cover-import.md);
+  inspection & design notes: [`docs/cover-import-system.md`](docs/cover-import-system.md).
+- Test with 5–10 real rows before the full sheet — see §4 of the guide.
+
 ## Deploy
 
 - **Frontend:** Vercel (`frontend/`)

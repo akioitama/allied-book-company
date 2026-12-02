@@ -1,12 +1,19 @@
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
-pydantic==2.10.4
+# pydantic and PyJWT are pinned to versions required by supabase==2.32.0:
+#   realtime/storage3 need pydantic>=2.11.7, supabase-auth needs pyjwt>=2.12.
+# Pinning the older 2.10.4/2.10.1 here made a fresh install DOWNGRADE them and
+# break the Supabase client. Keep these in step with the supabase pin.
+pydantic==2.14.4
 pydantic-settings==2.7.0
 python-dotenv==1.0.1
 httpx==0.28.1
-PyJWT==2.10.1
+PyJWT==2.15.1
 stripe==11.4.1
-supabase==2.11.0
+supabase==2.32.0
 python-multipart==0.0.20
 email-validator==2.2.0
 Pillow==11.1.0
+# Optional: lets the cover-import dashboard accept .xlsx uploads directly.
+# CSV uploads work without it (the dashboard says so if it is missing).
+openpyxl==3.1.5

@@ -1,0 +1,40 @@
+{
+  "_note": "Shape of GET https://www.googleapis.com/books/v1/volumes?q=isbn:<isbn>&fields=... (Google Books API v1 volume resource). Live calls were quota-limited (HTTP 429) when this was written, so the parser is pinned against this documented response shape.",
+  "totalItems": 2,
+  "items": [
+    {
+      "id": "Y7ZDDwAAQBAJ",
+      "volumeInfo": {
+        "title": "The Science of Animal Agriculture",
+        "authors": ["Ray V. Herren"],
+        "publisher": "Cengage Learning",
+        "publishedDate": "2012",
+        "industryIdentifiers": [
+          {"type": "ISBN_13", "identifier": "9781435480742"},
+          {"type": "ISBN_10", "identifier": "1435480740"}
+        ],
+        "pageCount": 448,
+        "language": "en",
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=Y7ZDDwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=Y7ZDDwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        }
+      }
+    },
+    {
+      "id": "kz0nBQAAQBAJ",
+      "volumeInfo": {
+        "title": "The Science of Animal Agriculture",
+        "authors": ["Ray V. Herren"],
+        "publisher": "Delmar",
+        "publishedDate": "2000",
+        "industryIdentifiers": [
+          {"type": "ISBN_13", "identifier": "9780766813007"},
+          {"type": "ISBN_10", "identifier": "0766813003"}
+        ],
+        "language": "en",
+        "imageLinks": {}
+      }
+    }
+  ]
+}

@@ -24,3 +24,26 @@ Thumbs.db
 # Python
 *.egg-info/
 .pytest_cache/
+
+# Cover-import test artefacts (captured marketplace HTML, logs)
+.tmp/
+
+
+# Cover-import run logs
+logs/
+
+# Local work state / caches written by one-off ops scripts in docs/
+# (progress checkpoints, per-run summaries, generated input sheets).
+# These are reproducible artefacts, not source, and include multi-MB dumps.
+docs/.*.json
+docs/.*.csv
+.tmp-subject-resolve/
+
+# Large generated analysis exports (kept out of git: multi-MB, regenerable,
+# and would live in history permanently).
+docs/amazon-fallback-eligibility*.csv
+docs/amazon-final-report.csv
+docs/amazon-review-list.csv
+docs/book-categories-proposed.csv
+docs/website-books-missing-from-stock-backup.json
+

@@ -10,9 +10,10 @@ Ignore the retry schedule and re-attempt everything:
 Keep running as a standalone worker (e.g. under a process manager):
   .venv\\Scripts\\python -m scripts.sync_covers --loop 21600
 
-The same logic runs automatically inside the FastAPI app
-(COVER_SYNC_ENABLED / COVER_SYNC_INTERVAL_HOURS in .env); this CLI exists for
-one-off runs and deployments where the API and the worker are separated.
+The same logic runs in the dedicated worker process
+(`python -m app.worker`, ENABLE_BACKGROUND_WORKERS + ENABLE_COVER_SYNC in .env);
+this CLI exists for one-off runs and deployments where the API and the worker
+are separated.
 """
 
 from __future__ import annotations

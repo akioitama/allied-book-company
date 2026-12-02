@@ -4,6 +4,7 @@ from fastapi import APIRouter, Query
 
 from app.core.supabase_client import get_supabase
 from app.schemas.models import BookOut
+from app.services.book_category_lookup import attach_categories, book_with_categories
 from app.services.catalog_data import DEMO_BOOKS
 
 router = APIRouter()
@@ -46,7 +47,8 @@ def list_books(
                 or ql in (r.get("author") or "").lower()
                 or ql in (r.get("description") or "").lower()
             ]
-        return rows
+        # One extra pair of queries for the whole page, never one per book.
+        return attach_categories(rows)
 
     rows = list(DEMO_BOOKS)
     if category:
@@ -80,7 +82,7 @@ def get_book(slug: str):
     if supabase:
         res = supabase.table("books").select("*").eq("slug", slug).limit(1).execute()
         if res.data:
-            return res.data[0]
+            return book_with_categories(res.data[0])
     book = next((b for b in DEMO_BOOKS if b["slug"] == slug), None)
     if not book:
         from fastapi import HTTPException

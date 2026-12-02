@@ -1,0 +1,10 @@
+side,csv_rows_or_book_id,isbn,title,author,reason,candidates
+csv,356;10589,9781683835714,THE ART OF BORDERLANDS 3 INTRODUCTION BY SCOTT KESTER,ALLCOCK,2 website books share this ISBN,the-art-of-borderlands-3-j7476;the-art-of-borderlands-3-introduction-by-scott-kester-i9580
+csv,5633,9789696370765,RAPID REVIEW OF SURGERY 3RD ED,AHSAN,2 website books share this ISBN,textbook-of-surgery-for-medical-students-and-doctors-3rd-ed-e8787;rapid-review-of-surgery-3rd-ed-j4948
+csv,6500,9789819800780,"MATHEMATICS FOR ENGINEERS - VOLUME 2: INTEGRAL CALCULUS, TAYLOR AND FOURIER SERIES, CALCULUS FOR MULTIVARIABLE FUNCTIONS, 1ST ORDER DIFFERENTIAL EQUATIONS, LAPLACE TRANSFORM",WATERMAN,2 website books share this ISBN,basic-linear-algebra-exercises-and-solutions-j9736;mathematics-for-engineers-volume-2-integral-calculus-taylor-and-fourier-series-calculus-fo-j9777
+csv,7604,9780393974966,LEAVES OF GRASS AND OTHER WRITINGS A NORTON CRITICAL EDITION,WHITMAN,2 website books share this ISBN,leaves-of-grass-and-other-writings-a-norton-critical-edition-a3028;leaves-of-grass-and-other-writings-a-norton-critical-ed-j8096
+csv,7616,9780393926644,KING LEAR A NORTON CRITICAL EDITION,SHAKESPEARE,2 website books share this ISBN,king-lear-a-norton-critical-edition-b3493;king-lear-a-norton-critical-ed-j8099
+csv,7701,9780393979312,1 HENRY IV A NORTON CRITICAL 3RD ED,SHAKESPEARE,2 website books share this ISBN,1-henry-iv-a-norton-critical-3rd-ed-j8100;1-henry-iv-a-norton-critical-3rd-ed-h4525
+csv,7797,9780393979046,COLERIDGE'S POETRY AND PROSE A NORTON CRITICAL EDITION,COLERIDGE,2 website books share this ISBN,coleridge-s-poetry-and-prose-a-norton-critical-edition-a3870;coleridge-s-poetry-and-prose-a-norton-critical-edition-j8130
+csv,7921,9780393925333,KATHERINE MANSFIELD'S SELECTED STORIES A NORTON CRITICAL EDITION,O'SULLIVAN,2 website books share this ISBN,katherine-mansfield-s-selected-stories-a-norton-critical-edition-b2987;katherine-mansfield-s-seleced-stories-a-norton-critical-ed-j8128
+website,a4434133-bf29-45cf-a192-bd7e88eeccc9,9799698543662,FOOD PLANT LAYOUT & SANITATION 3RD ED,AWAN,2 CSV books match title+author,row 2878;row 2917

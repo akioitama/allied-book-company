@@ -37,10 +37,10 @@ logs a warning; it just can't remember what it learned.
 
 ## Background synchronization
 
-- **Inside the API**: the FastAPI app starts a background task on boot
-  (`app/main.py` lifespan) that runs a sync pass every
-  `COVER_SYNC_INTERVAL_HOURS` (default 6). Newly imported books get covers
-  automatically with zero manual steps. Disable with `COVER_SYNC_ENABLED=false`.
+- **Worker process**: `python -m app.worker` runs a sync pass every
+  `COVER_SYNC_INTERVAL_HOURS` (default 6). It is enabled with
+  `ENABLE_BACKGROUND_WORKERS=true` plus `ENABLE_COVER_SYNC=true`. **The API never
+  starts a sync** — see `docs/background-workers.md`.
 - **CLI / worker**: `.venv\Scripts\python -m scripts.sync_covers --all`
   (single pass), `--loop 21600` (long-running worker), `--force` (ignore the
   retry schedule).

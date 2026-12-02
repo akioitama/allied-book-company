@@ -1,0 +1,950 @@
+{
+  "resolver_status": {
+    "enabled": true,
+    "google": {
+      "enabled": true,
+      "key_configured": false,
+      "quota_exhausted": false,
+      "cool_down_seconds": 0
+    },
+    "open_library": {
+      "enabled": true
+    },
+    "order": [
+      "google-books",
+      "open-library"
+    ]
+  },
+  "rows": [
+    {
+      "isbn": "9781009268431",
+      "title": "THE ISLAMIC WELFARE STATE: MUSLIM CHARITY, HUMAN SECURITY, AND GOVERNMENT LEGITIMACY IN PAKISTAN",
+      "author": "CANDLAND",
+      "code": "J9324",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 37%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9780749386573",
+      "title": "DOCTOR FAUSTUS",
+      "author": "MANN",
+      "code": "I6097",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Doctor Faustus",
+      "product_publisher": "Penguin Random House",
+      "product_isbn": "9780749386573",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL28424933M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9780702083020",
+      "title": "LLEWELLYN-JONES FUNDAMENTALS OF OBSTETRICS AND GYNAECOLOGY INTERNATIONAL EDITION, 11TH ED WITH ONLINE ACCESS",
+      "author": "OATS",
+      "code": "J2925",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780443218095",
+      "title": "THE THREE FUNCTIONAL STATES OF PROTEINS STRUCTURED, INTRINSICALLY DISORDERED, AND PHASE SEPARATED",
+      "author": "TRIPATHI",
+      "code": "K1089",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 54%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9781032124186",
+      "title": "MODERN SOUTH ASIA HISTORY, CULTURE, POLITICAL ECONOMY 5TH ED",
+      "author": "BOSE",
+      "code": "J3705",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 45%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9789694075501",
+      "title": "SILENCING KASHMIR",
+      "author": "JILLANI",
+      "code": "J4343",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9789693536461",
+      "title": "THE SUFI'S NIGHTINGALE",
+      "author": "SINGH",
+      "code": "J6301",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780367280543",
+      "title": "STATISTICAL METHODS FOR HANDLING INCOMPLETE DATA 2ND ED",
+      "author": "KIM",
+      "code": "I6543",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Statistical Methods for Handling Incomplete Data",
+      "product_publisher": "Taylor & Francis Group",
+      "product_isbn": "9780367280543",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL35852830M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9781032005737",
+      "title": "ESSENTIAL PAEDIATRIC SURGERY A PRACTICAL GUIDE",
+      "author": "LOSTY",
+      "code": "J4222",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Essential Paediatric Surgery",
+      "product_publisher": "Taylor & Francis Group",
+      "product_isbn": "9781032005737",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL51061783M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9789819819133",
+      "title": "CREATIVE INTELLIGENCE IN MATHEMATICS AND SCIENCE",
+      "author": "BYERS",
+      "code": "J9870",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780702079276",
+      "title": "WEIR & ABRAHAMS' IMAGING ATLAS OF HUMAN ANATOMY WITH ONLINE ACCESS 6TH INTL. ED",
+      "author": "SPRATT",
+      "code": "I3882",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9789698121136",
+      "title": "PERILS OF PUBLIC POLICY IN PAKISTAN",
+      "author": "DR.SARFRAZ KHAWAJA",
+      "code": "J6177",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9781108473132",
+      "title": "SEEKING VIRTUE IN FINANCE CONTRIBUTING TO SOCIETY IN A CONFLICTED INDUSTRY",
+      "author": "SWAAN",
+      "code": "I8112",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 37%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9798887308142",
+      "title": "THE FUTURE OF HUMAN RESOURCE MANAGEMENT",
+      "author": "MURRAY",
+      "code": "J9369",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9788177584257",
+      "title": "INTRODUCTION TO COMPUTER SECURITY",
+      "author": "BISHOP",
+      "code": "B4726",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9788170493846",
+      "title": "5 YEARS GUARANTEE HOW TO MAKE INDIA RICHER",
+      "author": "VIKRAM",
+      "code": "E1419",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9798765103685",
+      "title": "DIGITAL RENDERING FOR FASHION AND COSTUME",
+      "author": "ALEXANDER",
+      "code": "K0486",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780199405664",
+      "title": "CITYSCAPES OF VIOLENCE IN KARACHI PUBLICS AND COUNTERPUBLICS",
+      "author": "KHAN",
+      "code": "G8085",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Cityscapes of Violence in Karachi",
+      "product_publisher": "Oxford University Press",
+      "product_isbn": "9780199405664",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL39467068M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9789694481685",
+      "title": "ISLAM'S POLITICAL ORDER THE MODEL, DEVIATIONS AND MUSLIM RESPONSE (PB)",
+      "author": "JAN",
+      "code": "H6309",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9789696373841",
+      "title": "OSCES IN MEDICINE 4TH ED",
+      "author": "ZAMAN",
+      "code": "J0092",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9789353592264",
+      "title": "PRINCIPLES AND PRACTICES OF AGRICULTURAL STRUCTURES AND ENVIRONMENTAL CONTROL",
+      "author": "PANDEY",
+      "code": "E7922",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780335235674",
+      "title": "SOCIAL RESEARCH ISSUES, METHODS AND PROCESS 4TH ED",
+      "author": "MAY",
+      "code": "G6710",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 47%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9781350465022",
+      "title": "SPSS FOR PSYCHOLOGISTS 8TH ED",
+      "author": "HARRISON",
+      "code": "K0492",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9781032854519",
+      "title": "THE AUDIO EXPERT EVERYTHING YOU NEED TO KNOW ABOUT AUDIO 3RD ED",
+      "author": "WINER",
+      "code": "J8439",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9780857114631",
+      "title": "BNF FOR CHILDREN 2023-2024: SEPTEMBER 2023-24",
+      "author": "BNF",
+      "code": "J4094",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "BNF for Children (BNFC) 2023-2024",
+      "product_publisher": "Pharmaceutical Press",
+      "product_isbn": "9780857114631",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL49278081M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9798896163381",
+      "title": "WARFARE IN THE ROBOTICS AGE",
+      "author": "ROSSITER",
+      "code": "J9089",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    },
+    {
+      "isbn": "9789693502176",
+      "title": "THE SOLE SPOKESMAN JINNAH, THE MUSLIM LEAGUE AND THE DEMAND FOR PAKISTAN",
+      "author": "JALAL",
+      "code": "G4718",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "The Open Library title does not match (similarity 40%)",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9789693512045",
+      "title": "IMPERIAL GAZETTEER PROVINCIAL SERIES KASHMIR AND JAMMU",
+      "author": "AHMAD",
+      "code": "J8656",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Imperial Gazetteer of Kashmir and Jammu",
+      "product_publisher": "Sang-e-Meel Publications",
+      "product_isbn": "9789693512045",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL13126331M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9780323810241",
+      "title": "NUTRITIONAL FOUNDATIONS AND CLINICAL APPLICATIONS A NURSING APPROACH 8TH ED WITH ONLINE ACCESS",
+      "author": "GRODNER",
+      "code": "J5625",
+      "current_source": "google",
+      "decision": "verified",
+      "source": "open-library",
+      "product_title": "Nutritional Foundations and Clinical Applications",
+      "product_publisher": "Elsevier",
+      "product_isbn": "9780323810241",
+      "has_image": true,
+      "verdict": "isbn_verified",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "verified",
+          "detail": "Open Library edition OL33919802M",
+          "considered": 1
+        }
+      ]
+    },
+    {
+      "isbn": "9788131225554",
+      "title": "PEDIATRICS A CONCISE TEXT",
+      "author": "SRIVASTAVA",
+      "code": "A4165",
+      "current_source": "google",
+      "decision": "",
+      "source": "",
+      "product_title": "",
+      "product_publisher": "",
+      "product_isbn": "",
+      "has_image": false,
+      "verdict": "",
+      "reasons": [],
+      "sources": [
+        {
+          "source": "google-books",
+          "label": "Google Books",
+          "state": "unavailable",
+          "detail": "GOOGLE_BOOKS_API_KEY is not configured (unkeyed calls hit the daily quota)",
+          "considered": 0
+        },
+        {
+          "source": "open-library",
+          "label": "Open Library",
+          "state": "not_found",
+          "detail": "Open Library has no edition for this ISBN",
+          "considered": 0
+        }
+      ]
+    }
+  ]
+}

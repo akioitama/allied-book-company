@@ -405,6 +405,12 @@ def storage_public_url(book_id: str, content_type: str) -> str:
     return f"{_base_url()}/storage/v1/object/public/{BUCKET}/{book_id}{ext}"
 
 
+def storage_object_url(object_key: str, content_type: str) -> str:
+    """Public URL for any object key in the bucket (e.g. `J4235_9781292219929`)."""
+    ext = {"image/png": ".png", "image/webp": ".webp"}.get(content_type, ".jpg")
+    return f"{_base_url()}/storage/v1/object/public/{BUCKET}/{object_key}{ext}"
+
+
 def is_our_storage_url(url: str | None) -> bool:
     return bool(url and f"/{BUCKET}/" in url and "/storage/" in url)
 
@@ -443,6 +449,38 @@ async def upload_cover(
         logger.warning("cover upload failed for %s: %s %s", book_id, res.status_code, res.text[:120])
         return None
     return storage_public_url(book_id, hit.content_type)
+
+
+async def upload_cover_object(
+    client: httpx.AsyncClient, object_key: str, hit: CoverHit
+) -> Optional[str]:
+    """Same bucket, caller-chosen key (`{CODE}_{ISBN}` for the cover import)."""
+    ext = {"image/png": ".png", "image/webp": ".webp"}.get(hit.content_type, ".jpg")
+    res = await client.post(
+        f"{_base_url()}/storage/v1/object/{BUCKET}/{object_key}{ext}",
+        headers={
+            **_rest_headers(),
+            "Content-Type": hit.content_type,
+            "x-upsert": "true",
+            "Cache-Control": "max-age=31536000",
+        },
+        content=hit.data,
+    )
+    if res.status_code >= 400:
+        logger.warning(
+            "cover upload failed for %s: %s %s", object_key, res.status_code, res.text[:120]
+        )
+        return None
+    return storage_object_url(object_key, hit.content_type)
+
+
+async def storage_object_exists(client: httpx.AsyncClient, url: str) -> bool:
+    """Public objects in the bucket answer 200 (HEAD) when they exist."""
+    try:
+        res = await client.head(url)
+    except httpx.HTTPError:
+        return False
+    return res.status_code == 200 and res.headers.get("content-type", "").startswith("image/")
 
 
 _metadata_columns_available: Optional[bool] = None

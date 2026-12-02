@@ -3,6 +3,23 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 
+class BookCategoryOut(BaseModel):
+    """One category/subject shelf a book is assigned to."""
+
+    id: str
+    # Full label from `categories.name`, e.g. "Science & Technology · Veterinary Science".
+    name: str
+    slug: str
+    # Parent shelf label from the taxonomy, e.g. "Science & Technology".
+    parent: Optional[str] = None
+    # Leaf label without the parent, e.g. "Veterinary Science".
+    leaf: Optional[str] = None
+    # Parent shelf slug, e.g. "science-and-technology".
+    parent_slug: Optional[str] = None
+    # True for a top-level shelf with no parent.
+    is_root: bool = False
+
+
 class BookOut(BaseModel):
     id: str
     slug: str
@@ -16,6 +33,9 @@ class BookOut(BaseModel):
     is_featured: bool = False
     waypoint_order: Optional[int] = None
     isbn: Optional[str] = None
+    # Every category/subject shelf this book is assigned to. `category_id`
+    # above remains the single primary shelf for backward compatibility.
+    categories: list[BookCategoryOut] = Field(default_factory=list)
 
 
 class BookCreateIn(BaseModel):
