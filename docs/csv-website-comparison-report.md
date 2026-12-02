@@ -1,5 +1,12 @@
 # Stock CSV ↔ website: two-way audit
 
+> **Update (2026-12-02).** The **35** valid-ISBN books listed here have since been
+> imported — see [`valid-isbn-books-import-report.md`](valid-isbn-books-import-report.md).
+> The figures below are the pre-import snapshot; re-running
+> `python -m scripts.audit_csv_vs_website` now reports **95** missing
+> (81 no ISBN + 14 invalid ISBN, all held for manual review) and the website at
+> **6,807** books.
+
 **Mode: READ-ONLY.** No INSERT, UPDATE, DELETE or UPSERT was issued. No book,
 category, subject, stock, price, cover or slug was modified. No migration,
 worker or cover-import job was started. Nothing was committed or deployed.

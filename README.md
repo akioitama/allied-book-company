@@ -201,6 +201,25 @@ is touched; images go to the existing `book-covers` bucket.
   inspection & design notes: [`docs/cover-import-system.md`](docs/cover-import-system.md).
 - Test with 5–10 real rows before the full sheet — see §4 of the guide.
 
+## Valid-ISBN stock books
+
+Books in the stock sheet whose ISBN passes the checksum test but which are absent
+from `books` are imported by an **insert-only** script (dry-run by default, so it
+never overwrites an existing record):
+
+```bash
+cd backend
+python -m scripts.import_missing_isbn_books --csv "<path>"          # preview
+python -m scripts.import_missing_isbn_books --csv "<path>" --apply  # insert
+python -m scripts.verify_missing_isbn_import --csv "<path>"         # re-check
+```
+
+Prices follow the sheet (`LIST PRICE × QTY` for foreign currency, `LIST PRICE` for
+RS/PAK); `QTY` is an FX rate for imported titles and **never** a quantity, so new
+foreign rows arrive at stock 0 and are lifted by
+`set_zero_stock_to_five.py --ids docs/.missing-isbn-import-state.json`. Full
+detail: [`docs/valid-isbn-books-import-report.md`](docs/valid-isbn-books-import-report.md).
+
 ## Deploy
 
 - **Frontend:** Vercel (`frontend/`)

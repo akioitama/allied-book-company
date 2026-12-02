@@ -6,6 +6,10 @@ NULL and negative values are excluded by the filter, not by guesswork.
     cd backend
     .venv\\Scripts\\python.exe -m scripts.set_zero_stock_to_five            # dry run
     .venv\\Scripts\\python.exe -m scripts.set_zero_stock_to_five --apply    # real update
+
+`--ids <state.json>` narrows the target set to the ids recorded in an import
+state file (the `inserted` map), so a follow-up stock lift can touch only the
+rows that import wrote and nothing else.
 """
 
 from __future__ import annotations
@@ -44,15 +48,15 @@ def counts(client) -> dict[str, int]:
     }
 
 
-def fetch_zero_stock(client) -> list[dict]:
+def fetch_zero_stock(client, only_ids: set[str] | None = None) -> list[dict]:
     rows: list[dict] = []
     page = 0
     while True:
+        query = client.table("books").select("id,slug,title,isbn,stock").eq("stock", 0)
+        if only_ids:
+            query = query.in_("id", sorted(only_ids))
         batch = (
-            client.table("books")
-            .select("id,slug,title,isbn,stock")
-            .eq("stock", 0)
-            .order("id")
+            query.order("id")
             .range(page * 1000, page * 1000 + 999)
             .execute()
             .data
@@ -64,26 +68,48 @@ def fetch_zero_stock(client) -> list[dict]:
     return rows
 
 
+def ids_from_state(path: str) -> set[str]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {
+        str(record["id"])
+        for record in (data.get("inserted") or {}).values()
+        if isinstance(record, dict) and record.get("id")
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="perform the update")
+    parser.add_argument(
+        "--ids",
+        help="import state JSON; restrict the update to the ids it recorded",
+    )
     args = parser.parse_args()
 
     from supabase import create_client
 
     client = create_client(settings.supabase_url, settings.supabase_service_role_key)
 
+    only_ids = ids_from_state(args.ids) if args.ids else None
+    if only_ids is not None:
+        print(f"restricted to ids from state file: {len(only_ids)}")
+    # With a restriction the global counts are informational only.
+
     before = counts(client)
     print("BEFORE:")
     for k, v in before.items():
         print(f"  {k:9s} {v}")
 
-    targets = fetch_zero_stock(client)
+    targets = fetch_zero_stock(client, only_ids)
     print(f"\nzero-stock rows to update: {len(targets)}")
 
-    # Backup the exact rows being changed.
-    BACKUP.parent.mkdir(parents=True, exist_ok=True)
-    with BACKUP.open("w", encoding="utf-8", newline="") as handle:
+    # Backup the exact rows being changed. A restricted run writes its own file
+    # so it can never overwrite the record of the full-catalogue run.
+    backup = BACKUP if only_ids is None else BACKUP.with_name(
+        f"{BACKUP.stem}-restricted{BACKUP.suffix}"
+    )
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    with backup.open("w", encoding="utf-8", newline="") as handle:
         w = csv.DictWriter(
             handle,
             fieldnames=["id", "slug", "title", "isbn", "stock_before"],
@@ -92,7 +118,7 @@ def main() -> None:
         w.writeheader()
         for r in targets:
             w.writerow({**r, "stock_before": r["stock"]})
-    print(f"backup written: {BACKUP}")
+    print(f"backup written: {backup}")
 
     if not args.apply:
         print("\nDRY RUN - nothing changed. Re-run with --apply.")
@@ -130,7 +156,10 @@ def main() -> None:
     print(f"failed batches: {len(failed)}")
     print(f"elapsed: {time.time() - started:.1f}s")
 
-    (DOCS / ".zero-stock-result.json").write_text(
+    result_path = DOCS / (
+        ".zero-stock-result.json" if only_ids is None else ".zero-stock-result-restricted.json"
+    )
+    result_path.write_text(
         json.dumps(
             {"before": before, "after": after, "api_updated": updated,
              "failed": failed, "targets": len(targets)},

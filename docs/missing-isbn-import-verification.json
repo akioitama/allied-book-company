@@ -1,0 +1,35 @@
+{
+  "state_count": 35,
+  "found": 35,
+  "with_category_id": 35,
+  "with_book_categories": 35,
+  "with_price": 35,
+  "with_stock": 35,
+  "is_active": 35,
+  "with_metadata": 35,
+  "covers_stored": 34,
+  "school_rows": 33,
+  "missing": 0,
+  "duplicate_new_isbns": [],
+  "cover_states": {
+    "ok_300x356": 17,
+    "ok_300x230": 1,
+    "ok_300x373": 1,
+    "ok_300x452": 3,
+    "ok_300x361": 2,
+    "ok_300x387": 1,
+    "ok_300x354": 2,
+    "ok_300x422": 4,
+    "ok_300x363": 1,
+    "ok_300x448": 1,
+    "ok_300x359": 1
+  },
+  "bad_covers": {},
+  "audit": {
+    "csv_distinct": 6894,
+    "web_total": 6807,
+    "csv_missing_total": 95,
+    "csv_missing_valid_isbn": 0,
+    "csv_missing_valid_isbns": []
+  }
+}
