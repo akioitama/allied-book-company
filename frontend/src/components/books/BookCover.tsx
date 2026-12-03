@@ -96,13 +96,24 @@ export function BookCover({
   const [sourceIndex, setSourceIndex] = useState(0);
   const advancing = useRef(false);
 
+  const activeSrc = sources[sourceIndex] ?? null;
+  const hasCover = Boolean(activeSrc);
+
+  /**
+   * Reset the fallback chain when the book changes — but only when it actually
+   * changes, not on mount.
+   *
+   * Previously this ran on mount too, which reset the already-correct state and
+   * re-rendered the `<Image>` right after hydration. A reset must only happen
+   * when a card slot starts showing a DIFFERENT book.
+   */
+  const mountedSourceKey = useRef(sourceKey);
   useEffect(() => {
+    if (mountedSourceKey.current === sourceKey) return;
+    mountedSourceKey.current = sourceKey;
     setSourceIndex(0);
     advancing.current = false;
   }, [sourceKey]);
-
-  const activeSrc = sources[sourceIndex] ?? null;
-  const hasCover = Boolean(activeSrc);
 
   function advance(reason: string) {
     if (advancing.current) return;
@@ -133,6 +144,16 @@ export function BookCover({
     >
       {hasCover ? (
         <CoverCanvas
+          /**
+           * Keyed on the source so a FAILED cover gets a brand-new `<img>`.
+           *
+           * Next.js derives the `<img>`'s React key from `src`, so swapping
+           * `src` on a committed element reuses the same DOM node: the browser
+           * keeps the failed request's state and issues a second request for
+           * the next source. A fresh element per source means one request per
+           * source — no amplification when an upstream cover is slow or down.
+           */
+          key={activeSrc as string}
           src={activeSrc as string}
           alt={alt}
           sizes={sizes}

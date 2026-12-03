@@ -46,6 +46,7 @@ export default function CheckoutSuccessPage({
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/shop"
+          prefetch={false}
           className="label-caps border border-oxblood bg-oxblood px-5 py-3 text-[0.7rem] text-parchment"
         >
           Continue shopping

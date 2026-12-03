@@ -275,6 +275,7 @@ export default function ContactPage() {
             </Link>
             <Link
               href="/shop"
+              prefetch={false}
               className="label-caps border border-white/50 px-7 py-3.5 text-[0.72rem] text-white transition hover:bg-white/10"
             >
               Browse the shop

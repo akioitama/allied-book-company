@@ -17,7 +17,21 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/shop?*q=", "/cart", "/checkout", "/api/"],
+        // `/shop?*q=` — free-text searches are per-visitor URLs.
+        // `/admin` — the cover-import dashboard. It already sends `noindex`,
+        //   but it was never disallowed here, so crawlers still fetched it,
+        //   its client bundle and its RSC payload for nothing.
+        // `/shop/` (trailing slash) — the canonical form is `/shop`; a crawler
+        //   that guesses the slash form used to spend a request on it.
+        disallow: [
+          "/shop?*q=",
+          "/admin",
+          "/admin/",
+          "/cart",
+          "/checkout",
+          "/api/",
+          "/shop/",
+        ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

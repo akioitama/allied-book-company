@@ -115,7 +115,11 @@ function CategoryList({
   if (list.length === 1) {
     const only = list[0];
     return (
-      <Link href={`/shop?category=${only.slug}`} className="text-oxblood hover:underline">
+      <Link
+        href={`/shop?category=${only.slug}`}
+        prefetch={false}
+        className="text-oxblood hover:underline"
+      >
         {only.name}
       </Link>
     );
@@ -142,7 +146,11 @@ function CategoryList({
       <ul className="space-y-0.5">
         {roots.map((c) => (
           <li key={c.id}>
-            <Link href={`/shop?category=${c.slug}`} className="text-oxblood hover:underline">
+            <Link
+              href={`/shop?category=${c.slug}`}
+              prefetch={false}
+              className="text-oxblood hover:underline"
+            >
               {c.name}
             </Link>
           </li>
@@ -155,7 +163,11 @@ function CategoryList({
     <ul className="space-y-1">
       {roots.map((c) => (
         <li key={c.id}>
-          <Link href={`/shop?category=${c.slug}`} className="text-oxblood hover:underline">
+          <Link
+            href={`/shop?category=${c.slug}`}
+            prefetch={false}
+            className="text-oxblood hover:underline"
+          >
             {c.name}
           </Link>
         </li>
@@ -168,6 +180,7 @@ function CategoryList({
               <li key={c.id}>
                 <Link
                   href={`/shop?category=${c.slug}`}
+                  prefetch={false}
                   className="text-oxblood hover:underline"
                 >
                   {label(c)}
@@ -207,13 +220,14 @@ export default async function BookDetailPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-14 md:px-8">
       <p className="eyebrow mb-6">
-        <Link href="/shop" className="hover:text-ink">
+        <Link href="/shop" prefetch={false} className="hover:text-ink">
           Shop
         </Link>
         {" / "}
         {book.category_slug && categoryName ? (
           <Link
             href={`/shop?category=${book.category_slug}`}
+            prefetch={false}
             className="hover:text-ink"
           >
             {categoryName}
@@ -253,6 +267,7 @@ export default async function BookDetailPage({ params }: Props) {
                   book.author && book.author !== "N/A" ? (
                     <Link
                       href={`/shop?author=${encodeURIComponent(book.author)}`}
+                      prefetch={false}
                       className="text-oxblood hover:underline"
                     >
                       {book.author}
@@ -269,6 +284,7 @@ export default async function BookDetailPage({ params }: Props) {
                   book.publisher ? (
                     <Link
                       href={`/shop?brand=${encodeURIComponent(book.publisher)}`}
+                      prefetch={false}
                       className="text-oxblood hover:underline"
                     >
                       {book.publisher}
@@ -355,6 +371,7 @@ export default async function BookDetailPage({ params }: Props) {
               <AddToCartButton book={book} withQuantity />
               <Link
                 href="/cart"
+                prefetch={false}
                 className="label-caps border border-brass/50 px-5 py-3 text-[0.7rem] text-ink transition hover:border-oxblood hover:text-oxblood"
               >
                 View cart

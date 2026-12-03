@@ -35,6 +35,13 @@ export function CatalogCard({ book, className }: Props) {
     >
       <Link
         href={`/shop/${book.slug}`}
+        // No speculative prefetch. A grid/carousel link becomes "visible" as
+        // soon as it is within 200px of the viewport, and every book card is a
+        // distinct route, so automatic prefetching would fetch one cached RSC
+        // payload per title — a billed CDN request each — for books the shopper
+        // never opens. Navigation is unchanged; the payload is fetched when
+        // the link is clicked.
+        prefetch={false}
         // Width-driven cover frame. 31:40 (0.775) sits deliberately between the
         // catalogue median (0.700) and the old 3:4: ~10% shorter than 7:10 while
         // keeping more artwork visible than 3:4 did. `min-h` keeps narrow
@@ -70,7 +77,7 @@ export function CatalogCard({ book, className }: Props) {
       </Link>
 
       <h3 className="mt-3 line-clamp-2 min-h-[2.6em] font-display text-base leading-snug text-ink">
-        <Link href={`/shop/${book.slug}`} className="hover:text-oxblood">
+        <Link href={`/shop/${book.slug}`} prefetch={false} className="hover:text-oxblood">
           {book.title}
         </Link>
       </h3>

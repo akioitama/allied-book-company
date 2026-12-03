@@ -19,9 +19,14 @@ export function Header() {
 
   const navLink = (href: string, label: string, size: "md" | "sm" = "md") => (
     <Link
-      // Default prefetch: the top-level pages are instantly reachable, and the
-      // RSC payload is shared in the router cache across every link/visit.
+      // Prefetch only routes that are prerendered (§ about/contact): their RSC
+      // payload comes straight from the CDN cache, so the prefetch costs one
+      // cheap static request and makes the click instant. `/shop` and `/cart`
+      // render per request (a dynamic route and a client-only page), so a
+      // prefetch there buys no speed — it only bills an extra CDN request on
+      // every page of the site, which is where the real traffic is.
       href={href}
+      prefetch={href === "/about" || href === "/contact" ? undefined : false}
       className={cn(
         "label-caps inline-flex h-5 items-center leading-none text-white/85 transition hover:text-white",
         size === "md" ? "text-[0.7rem]" : "text-[0.62rem]",
@@ -112,6 +117,8 @@ export function Header() {
           <div className="flex items-center">
             <Link
               href="/cart"
+              // Client-only page: prefetching it would only cost a request.
+              prefetch={false}
               className="relative label-caps inline-flex items-center gap-2 border border-white/45 px-3 py-2 text-[0.65rem] text-white transition hover:border-white hover:bg-white/10"
             >
               <svg

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --experimental-strip-types --import ./tests/register-aliases.mjs --test src/app/boundaries.test.ts src/components/books/BookCover.test.ts src/lib/books/get-book-by-slug.test.ts src/lib/books/get-related-books.test.ts src/lib/books/book-categories.test.ts"
+    "test": "node --experimental-strip-types --import ./tests/register-aliases.mjs --test src/app/boundaries.test.ts src/components/books/BookCover.test.ts src/lib/books/get-book-by-slug.test.ts src/lib/books/get-related-books.test.ts src/lib/books/book-categories.test.ts src/lib/seo/shop-seo.test.ts src/lib/cdn-request-budget.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
