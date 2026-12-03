@@ -11,14 +11,34 @@ const MAX_BOOK_PAGES = 20;
 
 export const revalidate = 60 * 60 * 24;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+/**
+ * Drop anything from a book's change stamp that moves on its own.
+ *
+ * The sitemap is rebuilt about once a day. Stamping `lastModified: new Date()`
+ * told Google every one of its ~960 URLs had changed on every rebuild, so it
+ * re-crawled URLs that had not changed at all — each crawl is a CDN request.
+ * Using the book's own `created_at` (or publish year) keeps the stamp stable
+ * until the catalogue record itself changes, which is what a change signal is
+ * supposed to mean.
+ */
+function bookLastModified(row: {
+  created_at?: string | null;
+  publish_year?: number | null;
+}): Date {
+  const created = row.created_at ? new Date(row.created_at) : null;
+  if (created && !Number.isNaN(created.getTime())) return created;
+  if (row.publish_year) return new Date(`${row.publish_year}-01-01T00:00:00Z`);
+  return new Date(0);
+}
 
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Static pages: only the copy changes, not on a schedule — so a fixed
+  // timestamp is more honest than "now" and does not invite re-crawls.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/shop`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/shop`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   // Book pages are prerendered with `revalidate = 300`, so listing them tells
@@ -38,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (!book.slug) continue;
         books.push({
           url: `${SITE_URL}/shop/${book.slug}`,
-          lastModified: now,
+          lastModified: bookLastModified(book),
           changeFrequency: "weekly",
           priority: 0.7,
         });

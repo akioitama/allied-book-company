@@ -72,14 +72,21 @@ const nextConfig = {
       // Public images / fonts / icons keep a STABLE path (public/logo.png,
       // public/payments/*.svg). They must never be `immutable`: replacing the
       // file at the same URL would leave returning visitors on the old copy for
-      // a year with no revalidation. Revalidate instead, so a changed logo is
-      // picked up on the next visit while unchanged files cost only a 304.
+      // a year with no revalidation.
+      //
+      // `max-age=0, must-revalidate` was too strict, though: it made every
+      // returning visit re-validate the logo AND the whole About page photo
+      // gallery, so those requests counted against the CDN on every view even
+      // though the files never change. A short browser TTL serves them from the
+      // local cache in between (no request at all), and revalidation after it
+      // costs a 304 whose body is empty when the file really did change.
+      // Replacing a photo is still picked up within the day.
       {
         source: "/:all*(svg|jpg|jpeg|png|webp|avif|woff|woff2|ico)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=0, must-revalidate",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

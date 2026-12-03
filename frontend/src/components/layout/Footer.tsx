@@ -156,6 +156,10 @@ export function Footer() {
                   ) : (
                     <Link
                       href={link.href}
+                      // Keep the one intentional prefetch: /about is prerendered
+                      // and costs a single static asset request. /cart renders
+                      // on the client only, so prefetching it is pure overhead.
+                      prefetch={link.href === "/about" ? undefined : false}
                       className="flex items-center justify-between py-3.5 font-body text-lg text-white/80 transition hover:text-brass-light"
                     >
                       {link.label}

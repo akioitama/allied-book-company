@@ -49,6 +49,10 @@ export function ShopResultRow({ book, className }: Props) {
 
       <Link
         href={`/shop/${book.slug}`}
+        // One row carries three links to the same (uncached, dynamic) book
+        // route. Automatic prefetch would ask for that route once per link as
+        // the list scrolls, so the payload is fetched on click instead.
+        prefetch={false}
         className="relative mx-auto w-[140px] shrink-0 self-center p-5 sm:mx-0 sm:w-[160px]"
       >
         <div className="relative aspect-[31/40]">
@@ -75,7 +79,11 @@ export function ShopResultRow({ book, className }: Props) {
 
       <div className="flex min-w-0 flex-1 flex-col justify-center px-5 pb-5 sm:py-6 sm:pl-0 sm:pr-6">
         <h3 className="font-display text-xl font-semibold leading-snug text-[#111827] md:text-2xl">
-          <Link href={`/shop/${book.slug}`} className="hover:text-oxblood">
+          <Link
+            href={`/shop/${book.slug}`}
+            prefetch={false}
+            className="hover:text-oxblood"
+          >
             {book.title}
           </Link>
         </h3>
@@ -107,6 +115,7 @@ export function ShopResultRow({ book, className }: Props) {
         )}
         <Link
           href={`/shop/${book.slug}`}
+          prefetch={false}
           className="label-caps mt-4 inline-flex items-center justify-center gap-1 rounded bg-[#00C853] px-4 py-3 text-[0.68rem] font-semibold text-white transition hover:bg-[#00A844]"
         >
           See details

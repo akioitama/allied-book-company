@@ -1,41 +1,23 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { ShopCatalog } from "@/components/shop/ShopCatalog";
 
-type Props = {
-  searchParams: Record<string, string | string[] | undefined>;
-};
-
-function first(value: string | string[] | undefined) {
-  const raw = Array.isArray(value) ? value[0] : value;
-  return raw?.trim() ?? "";
-}
-
 /**
- * Every filter combination is a distinct URL. Keep one canonical address per
- * shelf so crawlers don't index (and re-request) endless parameter variants,
- * and keep free-text search pages out of the index entirely — those are
- * user-specific and would otherwise be crawled thousands of times.
+ * The shop shell is prerendered once and served from the CDN.
+ *
+ * This route used to read `searchParams` (in `generateMetadata`) and declare no
+ * `revalidate`. Either one opts a route out of static rendering in Next.js 14,
+ * so the build marked it `ƒ`: every navigation, every prefetch and every
+ * crawler hit on `/shop` (or `/shop?category=…`) re-rendered it on the origin —
+ * a billable CDN request each time, on the most-visited route.
+ *
+ * The shell never depends on the query string: `ShopCatalog` reads the filters
+ * from the URL on the client, and the title is identical for every shelf. The
+ * two SEO properties that DID depend on it are still applied per request, by
+ * `middleware.ts` — one canonical address per shelf, and `noindex` on
+ * free-text (`?q=`) searches — so crawlers see the same policy as before.
  */
-export async function generateMetadata({
-  searchParams,
-}: Props): Promise<Metadata> {
-  const sp = new URLSearchParams();
-  for (const key of ["q", "category", "author", "brand"]) {
-    const value = first(searchParams[key]);
-    if (value) sp.set(key, value);
-  }
-  const query = sp.toString();
-  const hasFreeText = Boolean(first(searchParams.q));
 
-  return {
-    title: "Shop",
-    alternates: { canonical: query ? `/shop?${query}` : "/shop" },
-    robots: hasFreeText
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
-  };
-}
+export const revalidate = 300;
 
 export default function ShopPage() {
   return (
