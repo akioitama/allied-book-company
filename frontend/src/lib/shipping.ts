@@ -2,7 +2,7 @@
  * Cart pricing, including the e-book rules.
  *
  * - E-books are digital: never charged delivery.
- * - A cart with any e-book must be paid upfront (no cash on delivery).
+ * - A cart with any e-book must be paid upfront (upfront payment only).
  * - Delivery is charged on the whole order when it contains a physical item
  *   and the combined subtotal is below the free-delivery threshold.
  */

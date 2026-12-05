@@ -1,5 +1,5 @@
 /**
- * "Books for school" shelf — these are sold as e-books: no cash on delivery
+ * "Books for school" shelf — these are sold as e-books: upfront payment only
  * (payment must be upfront) and no delivery charge.
  *
  * The canonical rules live in `@/lib/shipping` (shared with the server route);
