@@ -94,6 +94,31 @@ Sending order: Gmail SMTP → Resend → free FormSubmit relay (last resort; nee
 activation and may be blocked — if it is used, the success page asks the customer to also
 message WhatsApp).
 
+### Order numbers
+
+Every order email carries a unique sequential number in the **subject** and the body, so orders
+are easy to sort and quote over the phone:
+
+```
+Subject: Order ABC-0042 — Bahishta Khan — Allied Book Co.
+```
+
+**Uniqueness is guaranteed by Postgres, not by the app.** Numbers come from the
+`public.order_number_seq` sequence via `public.next_order_number()`
+(`supabase/migrations/014_order_number_sequence.sql`). A counter held in the route handler would
+not be safe: a cold start restarts it at 1 and two serverless instances count independently, so
+two customers could receive the same number. `nextval()` is atomic across every connection.
+
+**Apply migration 014** in the Supabase SQL editor before deploying — without it every order
+falls back to a local number (and logs `Order number fallback: …`).
+
+If Supabase is unreachable the order still goes out with a random `ABC-X7K2M9`-style number,
+flagged as `orderNumberAuthoritative: false` in the response. That fallback can never collide
+with a sequence number, because `parseSequentialOrderNumber` refuses to read it as a counter.
+
+Numbering lives in `frontend/src/lib/orders/order-number.ts` and `payment.ts`, covered by
+`src/lib/orders/order-number.test.ts`.
+
 Diagnose a deployment (no dashboard access needed):
 
 - `GET  /api/orders` — shows which sender is configured

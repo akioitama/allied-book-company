@@ -148,10 +148,13 @@ export default function CheckoutPage() {
 
       clear();
       // `via=manual` tells the success page whether the store actually got the
-      // email, so it never claims "sent" when it was not.
-      router.push(
-        result.needsActivation ? "/checkout/success?via=manual" : "/checkout/success"
-      );
+      // email, so it never claims "sent" when it was not. `order` carries the
+      // same number printed on that email so the customer can quote it.
+      const query = new URLSearchParams();
+      if (result.needsActivation) query.set("via", "manual");
+      if (result.orderNumber) query.set("order", result.orderNumber);
+      const search = query.toString();
+      router.push(`/checkout/success${search ? `?${search}` : ""}`);
     } catch {
       setError(
         "Could not send your order. Please check your connection and try again."

@@ -221,3 +221,40 @@ export function createOrderNumber(now: Date = new Date()): string {
   const year = String(now.getFullYear()).slice(-2);
   return `ABC-${year}${code}`;
 }
+
+/** Width of the running counter: `ABC-0001`, `ABC-0042`, … `ABC-9999`. */
+const SEQUENTIAL_ORDER_DIGITS = 4;
+
+/**
+ * Sequential, readable order number — `ABC-0001`, `ABC-0002`, …
+ *
+ * Unlike `createOrderNumber` (random, so two orders can never collide and no
+ * counter is needed), this gives the inbox a number that is easy to read, sort
+ * and say over the phone. The caller owns the counter; this only formats it:
+ *
+ *     formatSequentialOrderNumber(1)    // "ABC-0001"
+ *     formatSequentialOrderNumber(42)   // "ABC-0042"
+ *
+ * Past `SEQUENTIAL_ORDER_DIGITS` the number simply grows (`ABC-12345`) instead
+ * of wrapping, so an order number is never reused.
+ */
+export function formatSequentialOrderNumber(sequence: number): string {
+  const safe = Number.isFinite(sequence) ? Math.floor(sequence) : 0;
+  const n = safe > 0 ? safe : 1;
+  return `ABC-${String(n).padStart(SEQUENTIAL_ORDER_DIGITS, "0")}`;
+}
+
+/**
+ * Reads the counter encoded in a sequential order number, or `null` when the
+ * string is not one. Used to tell a real sequence number (`ABC-0042`) apart
+ * from a random fallback (`ABC-X7K2M9`), so a fallback is never treated as the
+ * authoritative counter.
+ */
+export function parseSequentialOrderNumber(
+  orderNumber: string | null | undefined
+): number | null {
+  const match = /^ABC-(\d{1,9})$/.exec((orderNumber ?? "").trim());
+  if (!match) return null;
+  const value = Number.parseInt(match[1], 10);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}

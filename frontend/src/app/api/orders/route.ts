@@ -10,6 +10,9 @@ import {
   paymentOptionLabel,
   pendingPaymentDetails,
 } from "@/lib/orders/payment";
+import { orderEmailSubject } from "@/lib/orders/notify";
+import { allocateUniqueOrderNumber } from "@/lib/orders/order-number";
+
 
 export const runtime = "nodejs";
 
@@ -50,6 +53,12 @@ type OrderBody = {
   payment_account?: string | null;
   /** Payment proof — required for upfront orders. */
   screenshot?: OrderScreenshot | null;
+  /**
+   * Ignored. The order number always comes from the shared sequence, so a
+   * client cannot request, reuse or guess a number. Kept in the type only so an
+   * older client sending the field does not error.
+   */
+  order_number?: string | null;
   subtotal_cents?: number;
   delivery_cents?: number;
   total_cents: number;
@@ -119,8 +128,12 @@ function buildOrderText(
     warning?: string;
   }
 ): string {
+  const orderNumber = body.order_number?.trim();
   const lines: string[] = [
-    "New order — Allied Book Co.",
+    // Leads with the number so it is the first thing the inbox reads.
+    `New order${orderNumber ? ` ${orderNumber}` : ""} — Allied Book Co.`,
+    "",
+    `Order number: ${orderNumber || "(pending)"}`,
     "",
     "Customer",
     `  Name: ${body.shipping.name}`,
@@ -567,7 +580,19 @@ export async function POST(request: Request) {
     );
   }
 
-  const subject = `New order from ${body.shipping.name} — Allied Book Co.`;
+  // Allocate the order number server-side, from the shared sequence, before
+  // anything is sent — so the subject and body always carry the same number and
+  // no two orders can ever receive it.
+  const allocation = await allocateUniqueOrderNumber();
+  const orderNumber = allocation.orderNumber;
+  if (allocation.warning) {
+    console.error("Order number fallback:", allocation.warning);
+  }
+
+  const subject = orderEmailSubject({
+    order_number: orderNumber,
+    shipping: body.shipping,
+  });
   // Recompute from the items — never trust the client's payment choice or fee.
   const items = body.items.map((item) => ({
     ...item,
@@ -593,6 +618,8 @@ export async function POST(request: Request) {
   const orderBody: OrderBody = {
     ...body,
     items,
+    // Server-allocated: the body text and the subject must agree.
+    order_number: orderNumber,
     delivery_cents: pricing.deliveryCents,
     total_cents: pricing.totalCents,
     payment_method:
@@ -638,6 +665,11 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       via,
+      // Shown on the confirmation page and reused by the browser relay, so the
+      // number the customer sees is the one printed on the email.
+      orderNumber: orderNumber,
+      // False means the sequence was unreachable and a fallback was used.
+      orderNumberAuthoritative: allocation.authoritative,
       stock: {
         updated: stock.applied,
         warning: stock.warning ?? null,

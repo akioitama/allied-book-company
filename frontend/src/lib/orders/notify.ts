@@ -80,10 +80,12 @@ export function orderHasEbooks(body: OrderNotifyPayload): boolean {
 
 
 export function buildOrderText(body: OrderNotifyPayload): string {
+  const orderNumber = body.order_number?.trim();
   const lines: string[] = [
-    "New order — Allied Book Co.",
+    // The number leads the body too, so it survives printing or forwarding.
+    `New order${orderNumber ? ` ${orderNumber}` : ""} — Allied Book Co.`,
     "",
-    `Order number: ${body.order_number?.trim() || "(pending)"}`,
+    `Order number: ${orderNumber || "(pending)"}`,
     "",
     "Customer",
     `  Name: ${body.shipping.name}`,
@@ -229,11 +231,31 @@ function base64ToBlob(base64: string, mime: string): Blob {
   return new Blob([bytes], { type: mime });
 }
 
+/**
+ * Subject line for the store inbox. Leads with the order number so every order
+ * is identifiable in a list and easy to search for:
+ *
+ *     Order ABC-0042 — Bahishta Khan — Allied Book Co.
+ *
+ * Without a number it falls back to the old wording rather than printing a
+ * placeholder like "(pending)" in a subject line.
+ */
+export function orderEmailSubject(body: {
+  order_number?: string | null;
+  shipping: { name: string };
+}): string {
+  const number = body.order_number?.trim();
+  const name = body.shipping.name?.trim() || "customer";
+  return number
+    ? `Order ${number} — ${name} — Allied Book Co.`
+    : `New order from ${name} — Allied Book Co.`;
+}
+
 /** Browser-side FormSubmit relay. Used only when the API route cannot send. */
 export async function sendOrderEmailFromBrowser(
   body: OrderNotifyPayload
 ): Promise<OrderEmailResult> {
-  const subject = `New order from ${body.shipping.name} — Allied Book Co.`;
+  const subject = orderEmailSubject(body);
   const message = buildOrderText(body);
 
   try {

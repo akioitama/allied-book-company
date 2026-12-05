@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 type CheckoutSuccessPageProps = {
-  searchParams?: { via?: string | string[] };
+  searchParams?: { via?: string | string[]; order?: string | string[] };
 };
 
 export const metadata = { title: "Order confirmed" };
@@ -12,11 +12,21 @@ export default function CheckoutSuccessPage({
   // `via=manual` is set when the order reached us but the email relay asked for
   // a one-time confirmation — the page must not claim a notification went out.
   const needsManualConfirmation = searchParams?.via === "manual";
+  // The number printed on the store's order email, so the customer can quote it.
+  const rawOrder = searchParams?.order;
+  const orderNumber = (Array.isArray(rawOrder) ? rawOrder[0] : rawOrder)?.trim();
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-16 text-center md:px-8">
       <p className="eyebrow mb-3">Thank you</p>
       <h1 className="font-display text-4xl text-ink">Order confirmed</h1>
+      {orderNumber ? (
+        <p className="mt-4 font-body text-lg leading-relaxed text-ink-soft">
+          Your order number is{" "}
+          <span className="font-display text-ink">{orderNumber}</span> — please
+          quote it if you contact us about this order.
+        </p>
+      ) : null}
       <p className="mt-4 font-body text-lg leading-relaxed text-ink-soft">
         Your order has been placed. Our team will contact you for further
         assistance.
