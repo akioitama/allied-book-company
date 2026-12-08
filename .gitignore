@@ -47,3 +47,11 @@ docs/amazon-review-list.csv
 docs/book-categories-proposed.csv
 docs/website-books-missing-from-stock-backup.json
 
+# Client-supplied source photographs (23 MB of camera JPEGs). These are input
+# material for the cover-update run, not source code; the derived covers live in
+# the `book-covers` storage bucket and the outcome is recorded in docs/.
+client-covers-incoming/
+
+# Scratch files
+backend/.tmp_validate.py
+
