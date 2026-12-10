@@ -59,7 +59,7 @@ async def main() -> int:
             ("code is L0001", (row.get("metadata") or {}).get("sku") == CODE),
             ("cover_source == client-image", row.get("cover_source") == "client-image"),
             ("cover_image_url in book-covers", "/book-covers/" in (row.get("cover_image_url") or "")),
-            ("price is PKR 1,000", row.get("price_cents") == 100000),
+            ("price is PKR 350", row.get("price_cents") == 35000),
             ("isbn not invented (null)", row.get("isbn") is None and row.get("isbn13") is None),
             ("is_active", row.get("is_active") is True),
         ]

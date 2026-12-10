@@ -741,6 +741,13 @@ export const NEW_ARRIVAL_PICKS = [
     title: "1984",
     author: "GEORGE ORWELL",
   },
+  {
+    // Replacement for QUANTITY SURVEYING (CIVIL232), removed from this shelf.
+    // Newest stocked title after it with a verified stored cover (HTTP 200).
+    isbn: "9781633437272",
+    title: "CODING WITH AI",
+    author: "MORGAN",
+  },
 ] as const;
 
 /** Titles kept off the home “New Arrivals” shelf even though they rank as recent. */
@@ -751,6 +758,10 @@ const HIDDEN_NEW_ARRIVAL_TITLES = [
   "five nights at freddy s fazbear frights graphic novel collection",
   // Replaced on the shelf by 1984 below.
   "basis of pediatrics 12th ed",
+  // Replaced on the shelf by CODING WITH AI (J9700), a curated pick above —
+  // the client asked for this title to come off New Arrivals. It stays on sale
+  // in the shop at PKR 350.
+  "quantity surveying civil232",
 ] as const;
 
 function isHiddenNewArrival(title: string): boolean {
