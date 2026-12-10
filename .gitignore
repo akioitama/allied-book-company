@@ -51,6 +51,8 @@ docs/website-books-missing-from-stock-backup.json
 # material for the cover-update run, not source code; the derived covers live in
 # the `book-covers` storage bucket and the outcome is recorded in docs/.
 client-covers-incoming/
+# Same rule for later client batches (e.g. the 2026-12-10 cover-fix set).
+client-covers-fix/
 
 # Scratch files
 backend/.tmp_validate.py

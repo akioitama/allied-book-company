@@ -1,0 +1,90 @@
+book_id,slug,title,is_active,categories,candidates,url_chars
+7ce34f5d-fece-4ee4-a108-bf1d38f39809,practical-strategies-for-technical-communication-a-brief-guide-5th-ed-k0397,PRACTICAL STRATEGIES FOR TECHNICAL COMMUNICATION A BRIEF GUIDE 5TH ED,True,6,986,38072
+a8caf051-1d2c-46b0-b678-986fe016c046,introduction-to-scientific-computation-a-first-course-for-physics-mathematics-and-engineer-j9742,"INTRODUCTION TO SCIENTIFIC COMPUTATION: A FIRST COURSE FOR PHYSICS, MATHEMATICS AND ENGINEERING MAJORS",True,4,934,36148
+951f8541-1117-4e77-a45a-0a31fd79d9db,data-science-and-machine-learning-mathematical-and-statistical-methods-2nd-ed-j9242,DATA SCIENCE AND MACHINE LEARNING MATHEMATICAL AND STATISTICAL METHODS 2ND ED,True,6,931,36037
+e08ed353-a89e-4a4e-b48a-bb94875c47f1,integrating-computers-adn-problem-posing-in-mathematics-teacher-education-j2650,INTEGRATING COMPUTERS ADN PROBLEM POSING IN MATHEMATICS TEACHER EDUCATION,True,3,917,35519
+a06e42c1-a8de-4e07-89be-c28626a81440,communication-patterns-a-guide-for-developers-and-architects-j3360,COMMUNICATION PATTERNS A GUIDE FOR DEVELOPERS AND ARCHITECTS,True,5,848,32966
+f745424c-0c00-481f-8710-3121eaa8c58e,technical-communication-14th-ed-k0398,TECHNICAL COMMUNICATION 14TH ED,True,6,830,32300
+2babfa51-1d85-49a8-9255-89e807a01f50,project-management-a-systems-approach-to-planning-scheduling-and-controlling-13th-ed-j0589,"PROJECT MANAGEMENT A SYSTEMS APPROACH TO PLANNING, SCHEDULING, AND CONTROLLING 13TH ED",True,5,828,32226
+2fa50085-a008-4ccb-8f4a-640ecb5cba04,making-projects-work-effective-stakeholder-and-communication-management-e7362,MAKING PROJECTS WORK EFFECTIVE STAKEHOLDER AND COMMUNICATION MANAGEMENT,True,5,828,32226
+d23124a1-534c-4197-b492-c05df5e9d8f0,project-management-for-engineering-business-and-technology-7th-ed-j8083,"PROJECT MANAGEMENT FOR ENGINEERING,BUSINESS, AND TECHNOLOGY 7TH ED",True,5,824,32078
+ee13acb8-d72d-46e6-96c2-18a0447c15c5,spss-survival-manual-a-step-by-step-guide-to-data-analysis-using-ibm-spss-8th-ed-k1281,SPSS SURVIVAL MANUAL A STEP-BY-STEP GUIDE TO DATA ANALYSIS USING IBM SPSS 8TH ED,True,5,824,32078
+81c12983-fc8d-4e8d-8cc3-413d492a53cc,data-management-and-analysis-case-studies-in-education-healthcare-and-beyond-i8441,"DATA MANAGEMENT AND ANALYSIS CASE STUDIES IN EDUCATION, HEALTHCARE AND BEYOND",True,5,799,31153
+4039aebb-bc29-4980-a402-227680df17e7,mathematical-tools-in-signal-processing-with-c-java-simulations-j2647,MATHEMATICAL TOOLS IN SIGNAL PROCESSING WITH C++ & JAVA SIMULATIONS,True,3,795,31005
+4c5ff28c-cc9f-4f6a-816d-6084d5f4e82c,an-introduction-to-numerical-computation-j2720,AN INTRODUCTION TO NUMERICAL COMPUTATION,True,3,795,31005
+bff41a93-0370-4da6-8d11-a473e004e254,managing-risk-in-information-systems-3rd-ed-i2633,MANAGING RISK IN INFORMATION SYSTEMS 3RD ED,True,3,786,30672
+c1bdc780-e65f-454b-b7d6-faa264914e66,hands-on-project-management-practice-your-skills-with-simulation-based-training-with-onlin-j2673,HANDS-ON PROJECT MANAGEMENT PRACTICE YOUR SKILLS WITH SIMULATION BASED TRAINING WITH ONLINE ACCESS,True,5,784,30598
+cb53ec16-0f79-48a5-9ed2-2cc76ac299b5,mathematical-foundations-of-information-sciences-j6445,MATHEMATICAL FOUNDATIONS OF INFORMATION SCIENCES,True,3,781,30487
+ea5d2ff6-db4e-4543-9d38-01a2a476b3fe,history-memory-fiction-new-dimensions-in-contemporary-pakistani-and-kashmiri-writings-j1012,"HISTORY, MEMORY, FICTION NEW DIMENSIONS IN CONTEMPORARY PAKISTANI AND KASHMIRI WRITINGS",True,3,763,29821
+741af8f1-07d9-45fe-9c71-b8ada6a59abf,introduction-to-robotics-mechanics-and-control-4th-ed-k0201,INTRODUCTION TO ROBOTICS MECHANICS AND CONTROL 4TH ED,True,4,762,29784
+a4182b48-3ff9-4c72-acd1-69f5edbdc112,machines-mechanism-and-robotics-proceedings-of-inacomm-2017-h8975,"MACHINES, MECHANISM AND ROBOTICS PROCEEDINGS OF INACOMM 2017",True,5,762,29784
+e7d7e301-da44-43ac-ad2d-09fc175fa607,machine-learning-engineering-on-aws-j2433,MACHINE LEARNING ENGINEERING ON AWS,True,4,762,29784
+4832abc8-762e-4e91-a117-fa4399f4cc07,technical-drawing-with-engineering-graphics-15th-ed-g0654,TECHNICAL DRAWING WITH ENGINEERING GRAPHICS 15TH ED,True,5,759,29673
+70c2706a-1474-48a0-8242-fb159a8e8b5f,technical-communication-process-and-product-8th-ed-d764,TECHNICAL COMMUNICATION PROCESS AND PRODUCT 8TH ED,True,5,759,29673
+d8306667-2990-4848-933b-b55c8f6d33a4,disruptive-technologies-and-muslim-societies-from-ai-and-education-to-food-and-fintech-j9655,DISRUPTIVE TECHNOLOGIES AND MUSLIM SOCIETIES FROM AI AND EDUCATION TO FOOD AND FINTECH,True,5,759,29673
+f85a3fcb-51ac-4b68-8ab2-1d65c3e61507,technical-writing-for-dummies-2nd-ed-j3264,TECHNICAL WRITING FOR DUMMIES 2ND ED,True,5,759,29673
+39f676e6-b414-4481-972d-e30019bdc346,predictive-analytics-in-system-reliability-j8154,PREDICTIVE ANALYTICS IN SYSTEM RELIABILITY,True,3,745,29155
+30f2174d-1afe-4441-a252-77aa7ca6da89,generative-ai-for-trading-and-asset-management-j8332,GENERATIVE AI FOR TRADING AND ASSET MANAGEMENT,True,3,740,28970
+9cc8d4b6-0229-4a53-b40a-4e7067212aac,artificial-intelligence-for-hr-use-ai-to-support-and-develop-a-successful-workforce-3rd-ed-j8402,ARTIFICIAL INTELLIGENCE FOR HR USE AI TO SUPPORT AND DEVELOP A SUCCESSFUL WORKFORCE 3RD ED,True,3,740,28970
+4fc9ff15-d16b-46de-9ab1-dd0e6e724c29,robotics-integrated-design-and-practice-j9845,ROBOTICS INTEGRATED DESIGN AND PRACTICE,True,4,735,28785
+27e3fc71-ef5f-4e49-9493-17ce00c9c50a,introduction-to-statistics-and-data-analysis-for-physicists-4th-ed-j9757,INTRODUCTION TO STATISTICS AND DATA ANALYSIS FOR PHYSICISTS 4TH ED,True,4,733,28711
+5a236ba0-49c0-48e9-929a-a25dec9face0,websites-impact-on-university-library-users-in-pakistan-h9519,WEBSITES' IMPACT ON UNIVERSITY LIBRARY USERS IN PAKISTAN,True,3,731,28637
+2487fd54-dd9a-447b-a291-04a851bbafc9,dynamical-systems-and-frgodic-theory-at-saint-flour-j0026,DYNAMICAL SYSTEMS AND FRGODIC THEORY AT SAINT-FLOUR,True,3,723,28341
+d03b21b4-7681-48c8-b08c-96cb66e7c51e,modeling-and-analysis-of-dynamic-systems-3rd-edition-j1250,MODELING AND ANALYSIS OF DYNAMIC SYSTEMS 3RD EDITION,True,3,723,28341
+585722ae-fcc0-4f8b-a2a4-ed089b2c46b5,artificial-intelligence-for-learning-using-ai-and-generative-ai-to-support-learner-develop-j5040,ARTIFICIAL INTELLIGENCE FOR LEARNING USING AI AND GENERATIVE AI TO SUPPORT LEARNER DEVELOPMENT 2ND ED,True,3,722,28304
+7d6060e0-03bf-4834-9683-b03f079442da,generative-ai-for-academics-k0781,GENERATIVE AI FOR ACADEMICS,True,3,722,28304
+a5a52129-eb6c-4df1-a661-77adf0db8329,how-to-interpret-data-using-data-to-improve-your-influence-and-decision-making-j9352,HOW TO INTERPRET DATA USING DATA TO IMPROVE YOUR INFLUENCE AND DECISION-MAKING,True,3,722,28304
+46dcbcc0-a247-457e-b0b7-8a349ab1422c,graph-algorithms-for-data-science-j5691,GRAPH ALGORITHMS FOR DATA SCIENCE,True,3,712,27934
+9f55cf39-0cb5-4648-a1b0-c2de8b115186,continuous-optimization-for-data-science-j9749,CONTINUOUS OPTIMIZATION FOR DATA SCIENCE,True,3,712,27934
+e9429236-8849-4b78-9caa-1f920f2e8574,discrete-mathematics-for-data-science-k1606,DISCRETE MATHEMATICS FOR DATA SCIENCE,True,3,712,27934
+ea9c133d-d67f-4267-b75c-aa49e7a0dc85,taking-literature-and-language-learning-online-new-prespectives-on-teching-research-and-te-j4649,"TAKING LITERATURE AND LANGUAGE LEARNING ONLINE NEW PRESPECTIVES ON TECHING, RESEARCH AND TECHNOLOGY",True,3,708,27786
+04d2b2a4-70e5-42c9-b1dd-86a9724b51d1,building-a-cyber-risk-management-program-evolving-security-for-the-digital-age-j3364,BUILDING A CYBER RISK MANAGEMENT PROGRAM EVOLVING SECURITY FOR THE DIGITAL AGE,True,3,704,27638
+499ff7c8-b6b0-448a-90c2-b761fa6103dc,managing-successful-programmers-best-management-practice-product-2011-ed-b1993,MANAGING SUCCESSFUL PROGRAMMERS BEST MANAGEMENT PRACTICE PRODUCT 2011 ED,True,3,704,27638
+5a068768-0757-47f9-8ee1-e5bc413668ae,computer-aided-writing-i5590,COMPUTER AIDED WRITING,True,3,704,27638
+230b18df-eaa7-49d0-bb85-e2058221cafc,information-technology-for-management-navigating-the-digital-divide-to-enhance-local-and-g-j8339,"INFORMATION TECHNOLOGY FOR MANAGEMENT: NAVIGATING THE DIGITAL DIVIDE TO ENHANCE LOCAL AND GLOBAL PERFORMANCE, GROWTH, AND SUSTAINABILITY WITH ONLINE ACCESS",True,2,703,27601
+30123fcd-537d-4aaa-b9f6-91acfbefad65,designing-information-architecture-a-practical-guide-to-structuring-digital-content-for-fi-j9967,DESIGNING INFORMATION ARCHITECTURE: A PRACTICAL GUIDE TO STRUCTURING DIGITAL CONTENT FOR FINDABILITY AND EASY NAVIGABILITY,True,2,703,27601
+403cacdd-f18e-4063-b8ed-f7dad7e22cd9,killer-presentations-with-your-ipad-c4079,KILLER PRESENTATIONS WITH YOUR IPAD,True,2,703,27601
+5ac05f8b-4092-48ee-a6f2-8861caabf6c2,managing-using-information-systems-a-strategic-approach-7th-ed-emea-edition-i3733,MANAGING & USING INFORMATION SYSTEMS A STRATEGIC APPROACH 7TH ED EMEA EDITION,True,2,703,27601
+055aa7f6-8ccf-49c0-9485-481cf41b134d,engineering-in-perspective-lessons-for-a-successful-career-j2680,ENGINEERING IN PERSPECTIVE LESSONS FOR A SUCCESSFUL CAREER,True,5,701,27527
+cade9caf-d2e1-4a06-871a-68973865aa3b,defensive-security-handbook-best-practices-for-securing-infrastructure-j2170,DEFENSIVE SECURITY HANDBOOK BEST PRACTICES FOR SECURING INFRASTRUCTURE,True,4,701,27527
+db902699-b38a-4c43-a3cb-f167dc85aca4,designing-technical-and-professional-communication-strategies-for-the-global-community-j0346,DESIGNING TECHNICAL AND PROFESSIONAL COMMUNICATION STRATEGIES FOR THE GLOBAL COMMUNITY,True,5,701,27527
+3620e480-80a6-4fb3-a2de-6d3a662dca16,canals-colonies-and-class-british-policy-in-the-punjab-1880-1940-g9467,"CANALS, COLONIES AND CLASS BRITISH POLICY IN THE PUNJAB 1880-1940",True,4,697,27379
+778218bd-cf25-4fec-b7a6-60749908d9b7,sustainability-and-megaproject-development-j6139,SUSTAINABILITY AND MEGAPROJECT DEVELOPMENT,True,4,697,27379
+8ae9db8c-ffbd-4b8c-856a-6e42daf269c2,graphic-design-for-dummies-j8343,GRAPHIC DESIGN FOR DUMMIES,True,3,697,27379
+112cfaab-3fc4-48a0-9f6c-4fa46a6ad167,project-management-toolbox-tools-and-techniques-for-the-practicing-project-manager-3rd-ed-j6000,PROJECT MANAGEMENT TOOLBOX TOOLS AND TECHNIQUES FOR THE PRACTICING PROJECT MANAGER 3RD ED,True,4,696,27342
+1cc5f748-8346-47e8-9d9e-bd6b562ebdb1,project-management-tools-and-techniques-a-practical-guide-3rd-ed-j9481,PROJECT MANAGEMENT TOOLS AND TECHNIQUES A PRACTICAL GUIDE 3RD ED,True,4,696,27342
+7eb0f2bc-a113-4c1e-b73f-29c909530c33,project-plannng-scheduling-and-control-in-construction-i8896,"PROJECT PLANNNG, SCHEDULING, AND CONTROL IN CONSTRUCTION",True,4,696,27342
+b81ddf6d-ca8a-41c3-ae87-94b99442014f,strategic-project-management-made-simple-practical-tools-for-leaders-and-teams-g9546,STRATEGIC PROJECT MANAGEMENT MADE SIMPLE PRACTICAL TOOLS FOR LEADERS AND TEAMS,True,4,696,27342
+35479190-f876-4475-939f-d35793d530c7,quantum-information-a-first-course-j8420,QUANTUM INFORMATION A FIRST COURSE,True,2,693,27231
+749cf02a-9713-4b49-b0f3-f1970c524420,python-programming-for-mathematics-j7056,PYTHON PROGRAMMING FOR MATHEMATICS,True,2,693,27231
+8901debe-6efb-4ca9-b409-5ceaa51e53e3,wavelets-in-soft-computing-2nd-ed-j2640,WAVELETS IN SOFT COMPUTING 2ND ED,True,2,693,27231
+ae4dbb9e-f549-4fff-99bf-3b4b2641447c,distribustion-system-modeling-and-analysis-with-matlab-and-windmil-5th-ed-j0708,DISTRIBUSTION SYSTEM MODELING AND ANALYSIS WITH MATLAB AND WINDMIL 5TH ED,True,2,693,27231
+d8ff0b98-37bc-420a-82c4-236d5c202f85,sets-and-computations-j2682,SETS AND COMPUTATIONS,True,2,693,27231
+dc7a5737-8865-49b8-9f99-b4da0451836d,computer-based-problem-solving-process-j2700,COMPUTER-BASED PROBLEM SOLVING PROCESS,True,2,693,27231
+e2408b8e-5769-41ad-9f01-7a5b1acd17e1,an-introduction-to-functional-programming-through-lambda-calculus-i0934,AN INTRODUCTION TO FUNCTIONAL PROGRAMMING THROUGH LAMBDA CALCULUS,True,3,693,27231
+6bf4c5d3-3641-4e6b-bc92-9665057c6c44,data-governance-a-guide-j5595,DATA GOVERNANCE A GUIDE,True,3,690,27120
+a75854dd-db0d-4b9c-b64e-36c92ba392ee,education-and-learning-in-the-early-islamic-world-d6347,EDUCATION AND LEARNING IN THE EARLY ISLAMIC WORLD,True,3,690,27120
+aefd9041-ec16-45d1-8ef2-c591ba67b7d9,data-analysis-a-model-comparison-approach-to-regression-anova-and-beyond-4th-ed-j8415,"DATA ANALYSIS A MODEL COMPARISON APPROACH TO REGRESSION, ANOVA, AND BEYOND 4TH ED",True,3,670,26380
+bdb0454d-8f96-4294-b1c3-74de0b4eae0d,artificial-intelligence-design-law-and-fashion-j5716,"ARTIFICIAL INTELLIGENCE, DESIGN LAW AND FASHION",True,4,669,26343
+225657ba-9bc5-4b24-96fb-6543a4c198c6,interpreting-engineering-drawings-8th-ed-i8147,INTERPRETING ENGINEERING DRAWINGS 8TH ED,True,4,668,26306
+eabef96d-8908-42df-8856-af27a045e9f4,automation-and-manufacturing-for-the-built-environment-j9374,AUTOMATION AND MANUFACTURING FOR THE BUILT ENVIRONMENT,True,4,663,26121
+d5aa9577-c0e1-435e-aa68-35fbee5c1bb9,exploratory-data-analysis-using-r-h1820,EXPLORATORY DATA ANALYSIS USING R,True,4,662,26084
+7e19181c-267f-49dd-9b0d-18f511fed2d4,the-great-transformation-the-political-and-economic-origins-of-our-time-j4518,THE GREAT TRANSFORMATION THE POLITICAL AND ECONOMIC ORIGINS OF OUR TIME,True,3,660,26010
+d37a321a-b412-4d94-a077-ffe111c161de,modern-technologies-in-healthcare-ai-computer-vision-robotics-j7111,"MODERN TECHNOLOGIES IN HEALTHCARE AI, COMPUTER VISION, ROBOTICS",True,4,659,25973
+8d8094e0-7205-4c7d-8364-ab372516b874,history-of-punjabi-literature-j6292,HISTORY OF PUNJABI LITERATURE,True,2,655,25825
+b9990a11-645f-4c25-82ee-390e42507e77,pakistan-politics-economics-culture-people-j1029,PAKISTAN POLITICS/ECONOMICS/CULTURE/PEOPLE,True,4,655,25825
+f171aacf-d94b-4564-ad5f-7783ec7a6ef7,kashefi-s-anvar-e-sohayli-rewriting-kalila-nad-dimna-in-timurid-herat-j0005,KASHEFI'S ANVAR-E SOHAYLI REWRITING KALILA NAD DIMNA IN TIMURID HERAT,True,2,655,25825
+014698ef-88d7-487b-aa59-6f5e1df40d5d,legacy-beyond-leadership-the-role-of-moral-authority-in-creating-sustainable-change-k1493,LEGACY BEYOND LEADERSHIP THE ROLE OF MORAL AUTHORITY IN CREATING SUSTAINABLE CHANGE,True,3,652,25714
+608ba6ee-a408-4432-bab6-2fcb3ca20053,the-murder-of-history-a-critique-of-history-textbooks-used-in-pakistan-b9161,THE MURDER OF HISTORY A CRITIQUE OF HISTORY TEXTBOOKS USED IN PAKISTAN,True,3,652,25714
+9ec86906-0201-4ae2-b889-ec2f74cf457d,constitutional-and-political-history-of-pakistan-4th-ed-i2726,CONSTITUTIONAL AND POLITICAL HISTORY OF PAKISTAN 4TH ED,True,4,651,25677
+e6e93855-dfa4-4905-8b87-87fe5e934268,the-harmonic-mind-from-neural-computation-to-optimality-theoretic-grammar-c7222,THE HARMONIC MIND FROM NEURAL COMPUTATION TO OPTIMALITY-THEORETIC GRAMMAR,True,3,649,25603
+ba2c9154-e809-4341-8c0f-3496b7b8e127,data-storage-architectures-and-technologies-j5596,DATA STORAGE ARCHITECTURES AND TECHNOLOGIES,True,3,648,25566
+ccd4474c-f50f-429c-b62a-05dd37d1b9e6,software-engineering-for-automotive-systems-principles-and-applications-k1489,SOFTWARE ENGINEERING FOR AUTOMOTIVE SYSTEMS PRINCIPLES AND APPLICATIONS,True,3,647,25529
+e20d4930-344e-4e6c-8b1c-f9289d479a19,mathematical-difficulties-psychology-and-intervention-e8061,MATHEMATICAL DIFFICULTIES PSYCHOLOGY AND INTERVENTION,True,3,646,25492
+82e7c66d-3b01-453f-8836-27cb47a019e7,discrete-signals-and-systems-with-matlab-3rd-ed-i2361,DISCRETE SIGNALS AND SYSTEMS WITH MATLAB 3RD ED,True,4,645,25455
+ce1123e5-b2cd-4177-96cc-f2f434312658,hdo-a-history-of-ottoman-political-thought-up-to-the-early-nineteenth-century-h5320,HDO A HISTORY OF OTTOMAN POLITICAL THOUGHT UP TO THE EARLY NINETEENTH CENTURY,True,3,641,25307
+d1034805-a17f-43f3-8d58-54944fd6726a,development-and-social-change-a-global-perspective-8th-ed-j8591,DEVELOPMENT AND SOCIAL CHANGE A GLOBAL PERSPECTIVE 8TH ED,True,4,638,25196
+21f2f8a9-fe85-488a-b0bd-a7d9e7161b6e,data-science-and-machine-learning-applications-in-subsurface-engineering-j9246,DATA SCIENCE AND MACHINE LEARNING APPLICATIONS IN SUBSURFACE ENGINEERING,True,4,635,25085
+3082e552-f398-4e94-aed7-d48e3389c251,data-science-and-machine-learning-for-non-programmers-using-sas-enterprise-miner-j4122,DATA SCIENCE AND MACHINE LEARNING FOR NON-PROGRAMMERS USING SAS ENTERPRISE MINER,True,4,635,25085
+f53f4864-3d15-43b3-a39d-539777406056,fundamentals-of-robust-machine-learning-handling-outliers-and-anomalies-in-data-science-k0147,FUNDAMENTALS OF ROBUST MACHINE LEARNING HANDLING OUTLIERS AND ANOMALIES IN DATA SCIENCE,True,4,635,25085
+04b71d3f-d81d-4ce4-87f2-cac58dc03283,first-encyclopedia-of-science-j9193,FIRST ENCYCLOPEDIA OF SCIENCE,True,5,633,25011
