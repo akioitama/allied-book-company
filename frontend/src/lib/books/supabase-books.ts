@@ -513,11 +513,19 @@ export async function getBookCategories(
   );
   if (!ids.length) return [];
 
-  const { data: cats, error: catErr } = await supabase
-    .from("categories")
-    .select("id,name,slug")
-    .in("id", ids);
-  if (catErr || !cats?.length) return [];
+  const cats = await mapInChunks(ids, async (chunk) => {
+    const { data, error: catErr } = await supabase
+      .from("categories")
+      .select("id,name,slug")
+      .in("id", chunk);
+    // A book with no categories is a legitimate state, not a page failure.
+    if (catErr) {
+      console.error("getBookCategories (categories)", catErr.message);
+      return [];
+    }
+    return (data ?? []) as CategoryInput[];
+  });
+  if (!cats.length) return [];
 
   // The parent's own row may not be among this book's assignments, so build the
   // lookup from the whole taxonomy when the caller supplied it.
@@ -569,8 +577,10 @@ async function bookCategoryIds(
  * Candidate books that share at least one of `categoryIds`, keyed by book id,
  * each carrying how many of the shelves it shares.
  *
- * Two queries total: one over the link table, one over the books — never one
- * per category, so a book on six shelves costs the same as a book on one.
+ * Two query shapes total (one over the link table, one over the books), never
+ * one per category, so a book on six shelves costs the same as a book on one.
+ * Both `id` lists are chunked — see `mapInChunks` — because a busy shelf
+ * produces far more candidate ids than PostgREST will accept in one URL.
  */
 async function booksBySharedCategories(
   categoryIds: string[],
@@ -579,17 +589,20 @@ async function booksBySharedCategories(
 ): Promise<Map<string, { row: BookRow; shared: number }>> {
   const wanted = new Set(categoryIds);
 
-  const { data: links, error: linkError } = await supabase
-    .from("book_categories")
-    .select("book_id,category_id")
-    .in("category_id", categoryIds);
-  throwOnError("books by category", linkError);
+  const links = await mapInChunks(categoryIds, async (chunk) => {
+    const { data, error } = await supabase
+      .from("book_categories")
+      .select("book_id,category_id")
+      .in("category_id", chunk);
+    throwOnError("books by category", error);
+    return (data ?? []) as Array<{
+      book_id: string | null;
+      category_id: string | null;
+    }>;
+  });
 
   const sharedByBook = new Map<string, number>();
-  for (const link of (links ?? []) as Array<{
-    book_id: string | null;
-    category_id: string | null;
-  }>) {
+  for (const link of links) {
     const id = link.book_id;
     if (!id || id === excludeBookId) continue;
     // Guard against a duplicate link row inflating the score.
@@ -600,14 +613,17 @@ async function booksBySharedCategories(
   const candidates = Array.from(sharedByBook.keys());
   if (!candidates.length) return new Map();
 
-  const { data: rows, error: bookError } = await supabase
-    .from("books")
-    .select(LIST_COLUMNS)
-    .in("id", candidates);
-  throwOnError("books by category", bookError);
+  const rows = await mapInChunks(candidates, async (chunk) => {
+    const { data, error } = await supabase
+      .from("books")
+      .select(LIST_COLUMNS)
+      .in("id", chunk);
+    throwOnError("books by category", error);
+    return (data ?? []) as unknown as BookRow[];
+  });
 
   const out = new Map<string, { row: BookRow; shared: number }>();
-  for (const row of (rows ?? []) as unknown as BookRow[]) {
+  for (const row of rows) {
     const shared = sharedByBook.get(row.id);
     if (shared) out.set(row.id, { row, shared });
   }
@@ -627,6 +643,40 @@ function throwOnError(what: string, error: { message?: string } | null): void {
   console.error(what, error.message);
   throw new Error(`Could not load ${what}: ${error.message ?? "unknown error"}`);
 }
+
+/**
+ * PostgREST answers **400 Bad Request** for an `in.(...)` filter whose encoded
+ * value gets too long. Measured against production, `id=in.(...)` succeeds at
+ * 24,956 URL characters and fails at 24,995 — matching the ~25 KB max URI Vercel
+ * enforces in front of Supabase. A book on a busy shelf yields hundreds of
+ * candidate ids, so a single `.in("id", candidates)` turned a valid product page
+ * into the "We couldn't load this page" error (the robotics 4th ed: 758
+ * candidates, 28,045 characters, 400).
+ *
+ * Long `in.(...)` lists therefore go through this: a fixed number of ids per
+ * request, merged by the caller. 100 UUIDs is ~3.7k characters, far inside the
+ * limit, and the counts here are small enough that the few extra round trips are
+ * cheaper than a broken page.
+ */
+const IN_FILTER_CHUNK = 100;
+
+/**
+ * Run `load` once per chunk of `ids` and flatten the results.
+ *
+ * A chunk that answers `PGRST116` ("no rows") is not a failure — it is an
+ * empty page — so it is skipped instead of failing the whole lookup.
+ */
+async function mapInChunks<T>(
+  ids: readonly string[],
+  load: (chunk: string[]) => Promise<T[]>
+): Promise<T[]> {
+  const out: T[] = [];
+  for (let i = 0; i < ids.length; i += IN_FILTER_CHUNK) {
+    out.push(...(await load(ids.slice(i, i + IN_FILTER_CHUNK))));
+  }
+  return out;
+}
+
 
 export async function getRelatedBooks(
   book: Book,

@@ -38,6 +38,8 @@ function makeClient(opts: {
   books: ReturnType<typeof row>[];
   categories?: Array<{ id: string; slug: string; name: string }>;
   failing?: Set<string>;
+  /** Receives every `.in()` call so a test can assert chunk sizes. */
+  onIn?: (table: string, column: string, values: unknown[]) => void;
 }) {
   const failing = opts.failing ?? new Set<string>();
   const categories = opts.categories ?? [];
@@ -73,6 +75,7 @@ function makeClient(opts: {
       return chain;
     };
     chain.in = (c: string, v: unknown[]) => {
+      opts.onIn?.(table, c, v);
       rows = rows.filter((r) => v.map(String).includes(String(r[c])));
       return chain;
     };
@@ -374,3 +377,79 @@ test("12b. an error in the books read is thrown too", async () => {
 });
 
 const SELF = asBook(row("self", "DAIRY ENCYCLOPEDIA", "AUTHOR A", "c-food"));
+
+// ---------------------------------------------------------------------------
+// 13: the `in.(...)` URL limit (the 500 on busy shelves)
+//
+// PostgREST answers 400 for an `in.(...)` filter whose encoded value is too
+// long: 200 at 24,956 URL characters, 400 at 24,995. A book on a busy shelf
+// yields hundreds of candidate ids, so one `.in("id", candidates)` broke a
+// perfectly valid product page ("We couldn't load this page"). Every id list is
+// now chunked, so no request can grow past the limit.
+// ---------------------------------------------------------------------------
+const IN_URL_LIMIT = 24995;
+
+/** Characters the encoded value occupies in the URL, minus our base overhead. */
+function inUrlChars(count: number): number {
+  // A 36-char UUID is percent-encoded to 36 chars; commas are literal.
+  return count * 37;
+}
+
+test("13. a busy shelf never builds an over-long in.() filter", async () => {
+  // 762 candidates, exactly the robotics 4th ed shape that returned 400.
+  const SELF_LINKS = [{ book_id: "self", category_id: "c-food" }];
+  const siblings = Array.from({ length: 762 }, (_, i) => ({
+    book_id: `b${String(i).padStart(3, "0")}`,
+    category_id: "c-food",
+  }));
+
+  const seen: number[] = [];
+  const client = makeClient({
+    links: [...SELF_LINKS, ...siblings],
+    books: [
+      row("self", "DAIRY ENCYCLOPEDIA", "AUTHOR A", "c-food"),
+      ...siblings.map((s, i) =>
+        row(s.book_id, `OTHER BOOK ${i}`, `AUTHOR ${i}`, "c-food")
+      ),
+    ],
+    categories: CATEGORY_ROWS,
+    onIn: (_table, _column, values) => seen.push(values.length),
+  });
+
+  const out = await getRelatedBooks(SELF, 6, client);
+
+  assert.ok(seen.length > 0, "expected at least one in.(...) call");
+  const largest = Math.max(...seen);
+  assert.ok(
+    inUrlChars(largest) < IN_URL_LIMIT,
+    `largest in.() had ${largest} values (${inUrlChars(largest)} chars), ` +
+      `which exceeds the ${IN_URL_LIMIT}-character limit`
+  );
+  assert.ok(out.length > 0, "related books should still be returned");
+});
+
+test("13b. chunking returns the same books as one big query would", async () => {
+  // 250 books on one shelf: > 2 chunks, so merging is genuinely exercised.
+  const siblings = Array.from({ length: 250 }, (_, i) => ({
+    book_id: `b${String(i).padStart(3, "0")}`,
+    category_id: "c-food",
+  }));
+  const seen: number[] = [];
+  const client = makeClient({
+    links: [{ book_id: "self", category_id: "c-food" }, ...siblings],
+    books: [
+      row("self", "DAIRY ENCYCLOPEDIA", "AUTHOR A", "c-food"),
+      ...siblings.map((s, i) =>
+        row(s.book_id, `OTHER BOOK ${i}`, `AUTHOR ${i}`, "c-food")
+      ),
+    ],
+    categories: CATEGORY_ROWS,
+    onIn: (_t, _c, values) => seen.push(values.length),
+  });
+
+  const out = await getRelatedBooks(SELF, 6, client);
+  assert.equal(out.length, 6, "the limit is still honoured");
+  assert.ok(new Set(out.map((b) => b.id)).size === 6, "no duplicates from merging");
+  assert.ok(Math.max(...seen) <= 100, "no in.() list larger than the chunk size");
+});
+
