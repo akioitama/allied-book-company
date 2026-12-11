@@ -19,9 +19,18 @@ overwriting a cover the previous Amazon automation had already applied.
 | Links unavailable / inaccessible (not bypassed) | **24** |
 | ISBN / edition mismatches | **2** |
 | Images rejected by validation | **5** |
-| Books requiring manual review | **43** |
+| Books requiring manual review | **43** (all resolved in the second pass — see below) |
 | Production updates failed | **0** |
 | Book fields other than the cover changed | **0** |
+
+> **Update — the 43 manual-review books have since been processed.** The client
+> approved the supplied row-to-link association for all 43. That second pass
+> updated **39**, found **1** already serving the correct cover, and rejected
+> **3** whose supplied image fails the project's own validation (one 128×169 px
+> thumbnail, two AVIF-only files with no decodable rendition). All 39 updates are
+> verified in production and on the live site; 892 protected Amazon covers are
+> untouched. Full detail:
+> [`docs/excel-web-link-manual-review-report.md`](excel-web-link-manual-review-report.md).
 
 Every one of the 21 updates was re-read from production and re-downloaded
 independently: **21 / 21 verified** (HTTP 200, image decodes, bytes identical to
@@ -253,6 +262,11 @@ image URL carries no bibliographic data, the catalogue stores no source-page URL
 that names them, and this task does not substitute a different source or a web
 search. They need either a product-page link or a human decision; their image
 URLs are in the appendix so they can be reviewed quickly.
+
+> **Resolved.** The client has since authorized using the supplied row-to-link
+> association for all 43 manual-review rows. That second pass updated **39**,
+> found **1** already correct, and rejected **3** on image validity grounds.
+> See [`docs/excel-web-link-manual-review-report.md`](excel-web-link-manual-review-report.md).
 
 ---
 
