@@ -52,6 +52,121 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+class BookLookup:
+    """Resolve a stock row (CODE + ISBN) to exactly one production `books` row.
+
+    The catalogue is read once (paged, read-only) and indexed two ways, which is
+    cheaper and more predictable than one query per ISBN:
+
+    * ISBN-13 *and* ISBN-10 forms of `books.isbn` / `books.isbn13`;
+    * `metadata->>'sku'`, upper-cased (how every stock/subject import wrote CODE).
+
+    Matching is deliberately strict, because a wrong match would mean writing a
+    cover onto someone else's book:
+
+    1. CODE + ISBN agree                       -> `code+isbn`
+    2. one book owns the ISBN, CODE must then also agree or be absent -> `isbn`
+    3. several books share the ISBN            -> title must pick exactly one
+    4. ISBN unknown, CODE unique                -> `code` (ISBN then checked)
+
+    Anything else returns no book and a human-readable note.
+    """
+
+    SELECT = (
+        "id,slug,title,author,format,publish_year,isbn,isbn13,"
+        "cover_image_url,cover_source,metadata"
+    )
+
+    def __init__(self, client: httpx.AsyncClient) -> None:
+        self._client = client
+
+    async def all_books(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        offset = 0
+        while True:
+            res = await self._client.get(
+                f"{(settings.supabase_url or '').rstrip('/')}/rest/v1/{BOOKS_TABLE}",
+                params={"select": self.SELECT, "order": "id", "limit": "1000", "offset": str(offset)},
+                headers={
+                    "apikey": settings.supabase_service_role_key,
+                    "Authorization": f"Bearer {settings.supabase_service_role_key}",
+                },
+                timeout=120.0,
+            )
+            if res.status_code >= 400:
+                raise StoreError(f"GET {BOOKS_TABLE} -> {res.status_code}: {res.text[:300]}")
+            batch = res.json() or []
+            rows.extend(batch)
+            if len(batch) < 1000:
+                break
+            offset += len(batch)
+        return rows
+
+    @staticmethod
+    def index(books: list[dict[str, Any]]) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
+        from app.services.cover_import.matching import isbn_variants
+
+        by_isbn: dict[str, list[dict[str, Any]]] = {}
+        by_sku: dict[str, list[dict[str, Any]]] = {}
+        for book in books:
+            for key in isbn_variants(book.get("isbn"), book.get("isbn13")):
+                by_isbn.setdefault(key, []).append(book)
+            metadata = book.get("metadata") if isinstance(book.get("metadata"), dict) else {}
+            sku = str((metadata or {}).get("sku") or "").strip().upper()
+            if sku:
+                by_sku.setdefault(sku, []).append(book)
+        return by_isbn, by_sku
+
+    @staticmethod
+    def resolve(
+        by_isbn: dict[str, list[dict]],
+        by_sku: dict[str, list[dict]],
+        isbn: str,
+        code: str,
+        title: str = "",
+    ) -> tuple[Optional[dict], str, str]:
+        from app.services.cover_import.matching import isbn_variants
+        from app.services.cover_import.title_match import norm_text
+
+        wanted = isbn_variants(isbn)
+        candidates: list[dict] = []
+        seen: set[str] = set()
+        for key in wanted:
+            for book in by_isbn.get(key, []):
+                if book["id"] not in seen:
+                    seen.add(book["id"])
+                    candidates.append(book)
+        sku_hits = by_sku.get((code or "").upper(), [])
+
+        if candidates and sku_hits:
+            both = [b for b in candidates if b["id"] in {s["id"] for s in sku_hits}]
+            if len(both) == 1:
+                return both[0], "code+isbn", "CODE and ISBN both agree"
+        if len(candidates) == 1:
+            book = candidates[0]
+            book_sku = str(((book.get("metadata") or {}).get("sku") or "")).strip().upper()
+            if book_sku and book_sku != (code or "").upper():
+                return None, "", (f"ISBN {isbn} belongs to book with CODE {book_sku}, "
+                                  f"not the sheet's CODE {code}")
+            return book, "isbn", "ISBN matched" + ("" if book_sku else " (book has no CODE)")
+        if len(candidates) > 1:
+            wanted_title = norm_text(title)
+            same_title = [b for b in candidates if norm_text(b.get("title")) == wanted_title]
+            if len(same_title) == 1:
+                return same_title[0], "isbn+title", f"{len(candidates)} books share the ISBN; title picks one"
+            return None, "", f"{len(candidates)} production books share ISBN {isbn} and none is unambiguous"
+        if len(sku_hits) == 1:
+            book = sku_hits[0]
+            book_isbns = isbn_variants(book.get("isbn"), book.get("isbn13"))
+            if wanted and book_isbns and not (wanted & book_isbns):
+                return None, "", (f"CODE {code} resolves to a book with a different ISBN "
+                                  f"({sorted(book_isbns)[0]})")
+            return book, "code", "CODE matched; ISBN absent from the record"
+        if len(sku_hits) > 1:
+            return None, "", f"{len(sku_hits)} production books carry CODE {code}"
+        return None, "", f"no production book carries ISBN {isbn} or CODE {code}"
+
+
 class Store:
     def __init__(self, client: httpx.AsyncClient) -> None:
         self._client = client
