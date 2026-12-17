@@ -245,6 +245,31 @@ foreign rows arrive at stock 0 and are lifted by
 `set_zero_stock_to_five.py --ids docs/.missing-isbn-import-state.json`. Full
 detail: [`docs/valid-isbn-books-import-report.md`](docs/valid-isbn-books-import-report.md).
 
+## Meat science titles (two new records)
+
+`scripts/add_meat_science_books.py` creates **only** the two client-supplied
+University of Agriculture Faisalabad titles and assigns each its cover from
+`book_covers/` (dry-run by default — it refuses to run if a record, CODE or slug
+already exists):
+
+```bash
+cd backend
+python -m scripts.add_meat_science_books           # preview
+python -m scripts.add_meat_science_books --apply   # insert + upload cover
+python -m scripts.verify_meat_science_books        # read back and check
+```
+
+| CODE | Title | Author | Year | Price |
+|---|---|---|---|---|
+| L0002 | A Laboratory Manual for Meat Science & Technology | M. Issa Khan | 2022 | RS 480 |
+| L0003 | An Introductory Text on Meat Processing | Masood | 2016 | RS 540 |
+
+Both are `paperback`, shelf **Science & Technology · Food & Nutrition**, currency
+PKR, publisher `UNIVERSITY OF AGRICULTURE FAISALABAD`. No ISBN, description or
+stock was supplied, so those stay at their defaults (NULL / 0) rather than being
+invented. Covers are re-encoded q92 with **no crop or resize** and live in the
+`book-covers` bucket as `{CODE}_noisbn_client-image.jpg`.
+
 ## Deploy
 
 - **Frontend:** Vercel (`frontend/`)
