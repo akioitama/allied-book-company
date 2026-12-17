@@ -37,6 +37,10 @@ logs/
 # These are reproducible artefacts, not source, and include multi-MB dumps.
 docs/.*.json
 docs/.*.csv
+
+# Pre-run copies of the covers a batch replaced. They are a local safety net
+# for restoring a mistaken update, not source code.
+docs/.book-covers-folder-backups/
 .tmp-subject-resolve/
 
 # Large generated analysis exports (kept out of git: multi-MB, regenerable,
@@ -53,6 +57,7 @@ docs/website-books-missing-from-stock-backup.json
 client-covers-incoming/
 # Same rule for later client batches (e.g. the 2026-12-10 cover-fix set).
 client-covers-fix/
+book_covers/
 
 # Scratch files
 backend/.tmp_validate.py
