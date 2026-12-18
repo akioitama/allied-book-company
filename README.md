@@ -265,10 +265,20 @@ python -m scripts.verify_meat_science_books        # read back and check
 | L0003 | An Introductory Text on Meat Processing | Masood | 2016 | RS 540 |
 
 Both are `paperback`, shelf **Science & Technology · Food & Nutrition**, currency
-PKR, publisher `UNIVERSITY OF AGRICULTURE FAISALABAD`. No ISBN, description or
-stock was supplied, so those stay at their defaults (NULL / 0) rather than being
-invented. Covers are re-encoded q92 with **no crop or resize** and live in the
+PKR, publisher `UNIVERSITY OF AGRICULTURE FAISALABAD`. No ISBN or description was
+supplied, so those stay at their defaults (NULL) rather than being invented.
+Covers are re-encoded q92 with **no crop or resize** and live in the
 `book-covers` bucket as `{CODE}_noisbn_client-image.jpg`.
+
+Stock was later set to **5** for exactly these two rows (client instruction) by
+`scripts.set_meat_science_books_stock`, which reuses the guarded stock engine in
+`scripts/set_food_nutrition_books_stock.py` (dry-run by default, `--apply` to
+write):
+
+```bash
+python -m scripts.set_meat_science_books_stock           # preview
+python -m scripts.set_meat_science_books_stock --apply   # write stock = 5
+```
 
 ## Food & Nutrition titles (three new records)
 

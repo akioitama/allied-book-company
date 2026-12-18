@@ -26,6 +26,10 @@ Safety, because stock is production inventory:
 
 Progress is checkpointed to `docs/.food-nutrition-books-stock-state.json` so a
 re-run reports "already at target" instead of writing again.
+
+The same engine (with its own target list, target value and state file) is used
+by `scripts/set_meat_science_books_stock.py` for L0002/L0003, so the guards stay
+identical for every stock correction.
 """
 
 from __future__ import annotations
@@ -58,23 +62,23 @@ TARGETS: list[dict[str, str]] = [
 MIN_CREATED_AT = "2026-12-18T20:55"
 
 
-def load_state() -> dict:
-    if STATE.exists():
+def load_state(state_path: Path = STATE) -> dict:
+    if state_path.exists():
         try:
-            return json.loads(STATE.read_text(encoding="utf-8"))
+            return json.loads(state_path.read_text(encoding="utf-8"))
         except ValueError:
             pass
     return {"books": {}}
 
 
-def save_state(state: dict) -> None:
-    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+def save_state(state: dict, state_path: Path = STATE) -> None:
+    state_path.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
-async def confirm_targets(store: Store) -> None:
+async def confirm_targets(store: Store, targets: list[dict[str, str]]) -> None:
     """Prove each id still belongs to its CODE, and no other row carries it."""
     print("-- target check ------------------------------------------")
-    for target in TARGETS:
+    for target in targets:
         rows = await store.select(
             "books",
             {"select": "id,title,stock,created_at,metadata->>sku",
@@ -89,77 +93,99 @@ async def confirm_targets(store: Store) -> None:
               f"stock {rows[0]['stock']} | created {rows[0]['created_at']}")
 
 
-async def main(args: argparse.Namespace) -> int:
-    state = load_state()
+async def run_stock(
+    api: httpx.AsyncClient,
+    *,
+    targets: list[dict[str, str]],
+    target_stock: int,
+    min_created_at: str,
+    state_path: Path,
+    label: str,
+    apply: bool,
+) -> int:
+    """Dry-run (or write) `target_stock` for each guarded target, one row at a time."""
+    state = load_state(state_path)
+    store = Store(api)
     ok = True
-    async with httpx.AsyncClient(
-        timeout=60, headers={"User-Agent": "AlliedBookCoCoverAudit/1.0 (backend script)"}
-    ) as api:
-        store = Store(api)
-        if args.apply:
-            await confirm_targets(store)
+    if apply:
+        await confirm_targets(store, targets)
 
-        print(f"-- stock {TARGET_STOCK} for the three new records ------------------")
-        for target in TARGETS:
-            before = await store.select_one(
-                "books",
-                {"select": "id,title,stock,created_at,updated_at", "id": f"eq.{target['id']}"},
-            )
-            if not before:
-                print(f"   FAIL {target['code']}: record not found — skipped")
-                ok = False
-                continue
-            print(f"{target['code']}  stock now {before['stock']}  | {before['title']}")
-            if before["stock"] == TARGET_STOCK:
-                print("   already at target — nothing to write")
-                state["books"][target["code"]] = {
-                    "id": target["id"], "previous_stock": before["stock"],
-                    "stock": TARGET_STOCK, "result": "already-set",
-                }
-                save_state(state)
-                continue
-            if not args.apply:
-                print("   --apply not given: would set stock to 6 (guarded on stock = 0)")
-                continue
-
-            # One row, three guards: id, current value and record age.
-            guard = await store.select(
-                "books",
-                {"select": "id", "id": f"eq.{target['id']}", "stock": "eq.0",
-                 "created_at": f"gte.{MIN_CREATED_AT}"},
-            )
-            if not guard:
-                print("   REFUSED: stock is not 0 or the row predates this task — left alone")
-                ok = False
-                continue
-            await store.patch("books", {"id": f"eq.{target['id']}"}, {"stock": TARGET_STOCK})
-            after = await store.select_one(
-                "books", {"select": "id,stock,updated_at", "id": f"eq.{target['id']}"}
-            ) or {}
-            passed = after.get("stock") == TARGET_STOCK
-            print(f"   wrote -> stock {after.get('stock')}  [{'PASS' if passed else 'FAIL'}]")
-            ok &= passed
+    print(f"-- stock {target_stock} for the {label} ------------------")
+    for target in targets:
+        before = await store.select_one(
+            "books",
+            {"select": "id,title,stock,created_at,updated_at", "id": f"eq.{target['id']}"},
+        )
+        if not before:
+            print(f"   FAIL {target['code']}: record not found — skipped")
+            ok = False
+            continue
+        print(f"{target['code']}  stock now {before['stock']}  | {before['title']}")
+        if before["stock"] == target_stock:
+            print("   already at target — nothing to write")
             state["books"][target["code"]] = {
-                "id": target["id"],
-                "previous_stock": before["stock"],
-                "stock": after.get("stock"),
-                "updated_at": after.get("updated_at"),
-                "result": "applied" if passed else "failed",
+                "id": target["id"], "previous_stock": before["stock"],
+                "stock": target_stock, "result": "already-set",
             }
-            save_state(state)
+            save_state(state, state_path)
+            continue
+        if not apply:
+            print(f"   --apply not given: would set stock to {target_stock} (guarded on stock = 0)")
+            continue
 
-        print("\n-- read back --------------------------------------------")
-        for target in TARGETS:
-            row = await store.select_one(
-                "books", {"select": "id,title,stock,is_active", "id": f"eq.{target['id']}"}
-            ) or {}
-            passed = row.get("stock") == TARGET_STOCK and row.get("is_active") is True
-            ok &= passed
-            print(f"   [{'PASS' if passed else 'FAIL'}] {target['code']} "
-                  f"stock={row.get('stock')} active={row.get('is_active')} | {row.get('title')}")
+        # One row, three guards: id, current value and record age.
+        guard = await store.select(
+            "books",
+            {"select": "id", "id": f"eq.{target['id']}", "stock": "eq.0",
+             "created_at": f"gte.{min_created_at}"},
+        )
+        if not guard:
+            print("   REFUSED: stock is not 0 or the row predates this task — left alone")
+            ok = False
+            continue
+        await store.patch("books", {"id": f"eq.{target['id']}"}, {"stock": target_stock})
+        after = await store.select_one(
+            "books", {"select": "id,stock,updated_at", "id": f"eq.{target['id']}"}
+        ) or {}
+        passed = after.get("stock") == target_stock
+        print(f"   wrote -> stock {after.get('stock')}  [{'PASS' if passed else 'FAIL'}]")
+        ok &= passed
+        state["books"][target["code"]] = {
+            "id": target["id"],
+            "previous_stock": before["stock"],
+            "stock": after.get("stock"),
+            "updated_at": after.get("updated_at"),
+            "result": "applied" if passed else "failed",
+        }
+        save_state(state, state_path)
+
+    print("\n-- read back --------------------------------------------")
+    for target in targets:
+        row = await store.select_one(
+            "books", {"select": "id,title,stock,is_active", "id": f"eq.{target['id']}"}
+        ) or {}
+        passed = row.get("stock") == target_stock and row.get("is_active") is True
+        ok &= passed
+        print(f"   [{'PASS' if passed else 'FAIL'}] {target['code']} "
+              f"stock={row.get('stock')} active={row.get('is_active')} | {row.get('title')}")
 
     print("\n" + ("DONE" if ok else "SOME STEPS FAILED/REFUSED"))
     return 0 if ok else 1
+
+
+async def main(args: argparse.Namespace) -> int:
+    async with httpx.AsyncClient(
+        timeout=60, headers={"User-Agent": "AlliedBookCoCoverAudit/1.0 (backend script)"}
+    ) as api:
+        return await run_stock(
+            api,
+            targets=TARGETS,
+            target_stock=TARGET_STOCK,
+            min_created_at=MIN_CREATED_AT,
+            state_path=STATE,
+            label="three new records",
+            apply=args.apply,
+        )
 
 
 if __name__ == "__main__":
