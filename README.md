@@ -291,10 +291,19 @@ python -m scripts.verify_food_nutrition_books        # read back and check
 
 All three are `paperback`, shelf **Science & Technology · Food & Nutrition**,
 currency PKR, publisher names as supplied. The publication year of L0004 was not
-supplied and stays **NULL** — it is not invented. No description or stock was
-supplied, so those stay at their defaults (NULL / 0). Covers are re-encoded q92
-with **no crop or resize** and live in the `book-covers` bucket as
-`{CODE}_{ISBN}_client-image.jpg`.
+supplied and stays **NULL** — it is not invented. No description was supplied,
+so it stays NULL. Covers are re-encoded q92 with **no crop or resize** and live
+in the `book-covers` bucket as `{CODE}_{ISBN}_client-image.jpg`.
+
+Stock was later set to **6** for exactly these three rows (client instruction) by
+`scripts/set_food_nutrition_books_stock.py` — dry-run by default, guarded on
+"still 0 and created by this task", one row per statement with the service-role
+key (`decrement_book_stock` can only reduce stock, never raise it):
+
+```bash
+python -m scripts.set_food_nutrition_books_stock           # preview
+python -m scripts.set_food_nutrition_books_stock --apply   # write stock = 6
+```
 
 ## Deploy
 
