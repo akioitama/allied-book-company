@@ -270,6 +270,32 @@ stock was supplied, so those stay at their defaults (NULL / 0) rather than being
 invented. Covers are re-encoded q92 with **no crop or resize** and live in the
 `book-covers` bucket as `{CODE}_noisbn_client-image.jpg`.
 
+## Food & Nutrition titles (three new records)
+
+`scripts/add_food_nutrition_books.py` creates **only** the three client-supplied
+food/nutrition titles and assigns each its cover from `book_covers/` (dry-run by
+default — it refuses to run if a record, ISBN, CODE or slug already exists):
+
+```bash
+cd backend
+python -m scripts.add_food_nutrition_books           # preview
+python -m scripts.add_food_nutrition_books --apply   # insert + upload cover
+python -m scripts.verify_food_nutrition_books        # read back and check
+```
+
+| CODE | Title | Author | Year | ISBN | Price | Publisher |
+|---|---|---|---|---|---|---|
+| L0004 | Assessment of Nutritional Status | Allah Rakha | NULL | 9789692310727 | RS 1,000 | University of Agriculture Faisalabad |
+| L0005 | Food Analysis Manual 5th Ed | Awan | 2020 | 9789698543600 | RS 200 | Unitech Communication |
+| L0006 | Fundamentals of Halal Foods | Awan | 2019 | 9789698543501 | RS 500 | Unitech Communication |
+
+All three are `paperback`, shelf **Science & Technology · Food & Nutrition**,
+currency PKR, publisher names as supplied. The publication year of L0004 was not
+supplied and stays **NULL** — it is not invented. No description or stock was
+supplied, so those stay at their defaults (NULL / 0). Covers are re-encoded q92
+with **no crop or resize** and live in the `book-covers` bucket as
+`{CODE}_{ISBN}_client-image.jpg`.
+
 ## Deploy
 
 - **Frontend:** Vercel (`frontend/`)
